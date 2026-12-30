@@ -216,8 +216,8 @@ p {
   font-family: var(--cs-font-mono);
   font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
   line-height: 1.2;
 }
 
@@ -288,6 +288,7 @@ p {
   inset-inline: 0;
   z-index: 60;
   padding-inline: var(--frame-pad);
+  view-transition-name: site-header;
   pointer-events: none;
   transition: inset-block-start var(--dur-base) var(--ease-spring);
 }
@@ -352,7 +353,7 @@ p {
   font-family: var(--cs-font-display);
   font-weight: 600;
   font-size: 1rem;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   white-space: nowrap;
 }
 
@@ -879,6 +880,7 @@ p {
 }
 
 .hero-cta-circle {
+  position: relative;
   display: grid;
   place-items: center;
   inline-size: 44px;
@@ -887,19 +889,79 @@ p {
   background: var(--text-primary);
   color: var(--primary-bg);
   flex-shrink: 0;
+  overflow: hidden;
   transition: background-color var(--dur-fast) var(--ease-spring),
     color var(--dur-fast) var(--ease-spring),
     transform var(--dur-fast) var(--ease-spring);
 }
 
-.hero-cta-group:hover .hero-cta-pill,
-.hero-cta-group:hover .hero-cta-circle {
-  background: var(--accent-color);
-  color: var(--accent-ink);
+.arrow-shift-track {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 16px;
+  block-size: 16px;
+  overflow: hidden;
 }
 
-.hero-cta-circle:hover {
-  transform: translate(1px, -1px);
+.arrow-shift-icon {
+  grid-area: 1 / 1;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arrow-shift-icon--in {
+  transform: translate(-115%, 115%);
+}
+
+.hero-cta-pill:active,
+.hero-cta-circle:active,
+.hero-scroll-cue:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-cta-group:hover .hero-cta-pill,
+  .hero-cta-group:hover .hero-cta-circle {
+    background: var(--accent-color);
+    color: var(--accent-ink);
+  }
+
+  .hero-cta-group:hover .hero-cta-pill {
+    transform: translateY(-1px);
+  }
+
+  .hero-cta-group:hover .arrow-shift-icon--out {
+    transform: translate(115%, -115%);
+  }
+
+  .hero-cta-group:hover .arrow-shift-icon--in {
+    transform: translate(0, 0);
+  }
+}
+
+/* Cross-document View Transitions (index.html <-> blog pages) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: tdl-vt-out 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: tdl-vt-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes tdl-vt-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes tdl-vt-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .hero-story-copy {

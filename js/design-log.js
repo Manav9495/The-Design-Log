@@ -183,6 +183,40 @@
   /* ----------------------------------------------------------------------
      2. Hero Live Metrics & Scroll-Driven Fallback
      ---------------------------------------------------------------------- */
+  /*
+   * Vanilla CountUp port adapted from React Bits TextAnimations/CountUp
+   * Source: https://github.com/DavidHDev/react-bits @ 957dd1c
+   * License: MIT + Commons Clause License Condition v1.0 (© 2026 David Haz)
+   * See LICENSES/third-party/DavidHDev-react-bits-MIT-Commons-Clause.md
+   */
+  function animateCountUp(el, target, { suffix = '', duration = 700, delay = 0 } = {}) {
+    if (!el) return;
+    if (prefersReducedMotion()) {
+      el.textContent = `${target}${suffix}`;
+      return;
+    }
+
+    el.textContent = `0${suffix}`;
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+    let started = false;
+
+    const start = () => {
+      if (started) return;
+      started = true;
+      const t0 = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, Math.max(0, (now - t0) / duration));
+        const val = Math.round(target * easeOutCubic(p));
+        el.textContent = `${val}${suffix}`;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    if (delay > 0) setTimeout(start, delay);
+    else start();
+  }
+
   function initHeroStats() {
     if (!posts.length) return;
     const topics = new Set();
@@ -194,9 +228,12 @@
     const statPosts = qs('#heroStatPosts');
     const statTopics = qs('#heroStatTopics');
     const statMinutes = qs('#heroStatMinutes');
-    if (statPosts) statPosts.textContent = String(posts.length);
-    if (statTopics) statTopics.textContent = String(topics.size);
-    if (statMinutes) statMinutes.textContent = `${totalMinutes}m`;
+    const pl = qs('#preloader');
+    const hasPreloaderMount = Boolean(qs('#preloader-placeholder'));
+    const delay = pl && pl.classList.contains('is-done') ? 80 : (hasPreloaderMount ? 1220 : 120);
+    animateCountUp(statPosts, posts.length, { duration: 640, delay });
+    animateCountUp(statTopics, topics.size, { duration: 540, delay: delay + 60 });
+    animateCountUp(statMinutes, totalMinutes, { suffix: 'm', duration: 760, delay: delay + 120 });
   }
 
   function initHeroScrollFallback() {

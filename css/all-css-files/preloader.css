@@ -178,15 +178,15 @@
   justify-content: center;
   gap: 8px;
   font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  font-size: clamp(0.72rem, 1vw, 0.86rem);
+  font-size: clamp(0.74rem, 1vw, 0.86rem);
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
   line-height: 1.4;
 }
 
 .tdl-pl-credit-label {
   color: var(--pl-muted);
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .tdl-pl-credit-brand {

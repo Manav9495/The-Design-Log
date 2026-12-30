@@ -75,6 +75,7 @@ body::before {
   z-index: 1000;
   padding-inline: var(--tdl-frame-pad);
   pointer-events: none;
+  view-transition-name: site-header;
   transition: inset-block-start 0.32s var(--tdl-ease);
 }
 
@@ -140,7 +141,7 @@ body::before {
   font-family: "Outfit", "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   font-weight: 600;
   font-size: 1rem;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   white-space: nowrap;
 }
 
@@ -334,4 +335,29 @@ body::before {
   .site-header .header-inner {
     padding: 12px 16px;
   }
+}
+
+/* Cross-document View Transitions (index.html <-> blog pages) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: tdl-vt-out 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: tdl-vt-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes tdl-vt-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes tdl-vt-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

@@ -1358,6 +1358,138 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 })();
 
+/*
+ * Vanilla ChapterRail port adapted from React Bits Micro/ChapterRail
+ * Source: https://github.com/DavidHDev/react-bits @ 957dd1c
+ * License: MIT + Commons Clause License Condition v1.0 (© 2026 David Haz)
+ * See LICENSES/third-party/DavidHDev-react-bits-MIT-Commons-Clause.md
+ */
+(() => {
+    'use strict';
+
+    function initChapterRail() {
+        const article = document.getElementById('articleContent');
+        if (!article || document.querySelector('.tdl-chapter-rail')) return;
+
+        const headings = Array.from(
+            article.querySelectorAll('.blog-section .cs-section-title, .my-take-title')
+        ).filter((h) => h.textContent.trim().length > 0);
+        if (headings.length < 3) return;
+
+        const chapters = headings.map((heading, i) => {
+            const container = heading.closest('.blog-section, .my-take-section') || heading;
+            if (!container.id) container.id = `chapter-${i + 1}`;
+            return {
+                index: i,
+                label: heading.textContent.trim().replace(/\s+/g, ' '),
+                el: container,
+            };
+        });
+
+        const rail = document.createElement('nav');
+        rail.className = 'tdl-chapter-rail';
+        rail.setAttribute('aria-label', 'Article chapters');
+
+        const caption = document.createElement('div');
+        caption.className = 'tdl-cr-caption';
+        const indexEl = document.createElement('span');
+        indexEl.className = 'tdl-cr-index';
+        const titleEl = document.createElement('span');
+        titleEl.className = 'tdl-cr-title';
+        const countEl = document.createElement('span');
+        countEl.className = 'tdl-cr-count';
+        countEl.textContent = `${String(chapters.length).padStart(2, '0')} total`;
+        caption.append(indexEl, titleEl, countEl);
+
+        const track = document.createElement('div');
+        track.className = 'tdl-cr-track';
+
+        const prefersReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let activeIdx = 0;
+        let previewIdx = null;
+
+        const paint = (displayIdx = activeIdx) => {
+            const ch = chapters[displayIdx] || chapters[0];
+            indexEl.textContent = String(displayIdx + 1).padStart(2, '0');
+            titleEl.textContent = ch.label;
+            buttons.forEach((btn, i) => {
+                btn.classList.toggle('is-active', i === activeIdx);
+                btn.classList.toggle('is-past', i < activeIdx);
+                if (i === activeIdx) btn.setAttribute('aria-current', 'location');
+                else btn.removeAttribute('aria-current');
+            });
+        };
+
+        const buttons = chapters.map((ch) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tdl-cr-seg';
+            btn.setAttribute('aria-label', `Jump to ${ch.label}`);
+            btn.title = ch.label;
+            btn.addEventListener('click', () => {
+                ch.el.scrollIntoView({
+                    behavior: prefersReduced() ? 'auto' : 'smooth',
+                    block: 'start',
+                });
+            });
+            btn.addEventListener('mouseenter', () => {
+                previewIdx = ch.index;
+                paint(previewIdx);
+            });
+            btn.addEventListener('focus', () => {
+                previewIdx = ch.index;
+                paint(previewIdx);
+            });
+            btn.addEventListener('mouseleave', () => {
+                previewIdx = null;
+                paint(activeIdx);
+            });
+            btn.addEventListener('blur', () => {
+                previewIdx = null;
+                paint(activeIdx);
+            });
+            track.appendChild(btn);
+            return btn;
+        });
+
+        rail.append(caption, track);
+        document.body.appendChild(rail);
+
+        let rafId = 0;
+        const update = () => {
+            rafId = 0;
+            const rect = article.getBoundingClientRect();
+            const inArticle = rect.top < window.innerHeight * 0.65 && rect.bottom > window.innerHeight * 0.4;
+            rail.classList.toggle('is-visible', inArticle);
+
+            const anchor = window.innerHeight * 0.34;
+            let nextIdx = 0;
+            for (let i = 0; i < chapters.length; i++) {
+                if (chapters[i].el.getBoundingClientRect().top <= anchor) nextIdx = i;
+            }
+            if (nextIdx !== activeIdx) {
+                activeIdx = nextIdx;
+                if (previewIdx === null) paint(activeIdx);
+            }
+        };
+
+        const onScroll = () => {
+            if (!rafId) rafId = requestAnimationFrame(update);
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+        paint(0);
+        update();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initChapterRail);
+    } else {
+        initChapterRail();
+    }
+})();
+
 /* Scroll-driven hero fade fallback for browsers without native animation-timeline */
 (() => {
     'use strict';
