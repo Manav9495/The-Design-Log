@@ -1,23 +1,38 @@
 <!DOCTYPE html>
+<!-- MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. -->
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>The Design Log | Design &amp; Tech Insights by Manav Tyagi</title>
-
-  <meta property="og:title" content="The Design Log | Design &amp; Tech Insights by Manav Tyagi" />
-  <meta property="og:description"
-    content="Deep dives into UI/UX craft, design systems, AI workflows, and the psychology behind software people love." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://manavportfolio.in/Images/Hero.png" />
-
   <meta name="description"
-    content="Read the latest articles and insights on UI/UX design, design systems, AI workflows, and web development by Manav Tyagi." />
-  <meta name="keywords" content="Manav Tyagi, The Design Log, UI/UX Designer, Design Systems, AI UX, Articles" />
+    content="Deep dives into UI/UX design, design systems, AI workflows, and front-end craft by Manav Tyagi, UI/UX Designer." />
+  <meta name="keywords" content="Manav Tyagi, The Design Log, UI/UX Designer, Design Systems, AI UX, Design Articles" />
   <meta name="author" content="Manav Tyagi" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#050505" />
+
+  <link rel="canonical" href="https://manavportfolio.in/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Design Log" />
+  <meta property="og:title" content="The Design Log | Design &amp; Tech Insights by Manav Tyagi" />
+  <meta property="og:description"
+    content="Deep dives into UI/UX design, design systems, AI workflows, and front-end craft by Manav Tyagi." />
+  <meta property="og:url" content="https://manavportfolio.in/" />
+  <meta property="og:image" content="https://manavportfolio.in/Images/editorial/hero-flagship.jpg" />
+  <meta property="og:image:width" content="1344" />
+  <meta property="og:image:height" content="756" />
+  <meta property="og:image:alt" content="Minimalist dark design studio lit with coral and deep wine tones" />
+  <meta property="og:locale" content="en_IN" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Design Log | Design &amp; Tech Insights by Manav Tyagi" />
+  <meta name="twitter:description"
+    content="Deep dives into UI/UX design, design systems, AI workflows, and front-end craft by Manav Tyagi." />
+  <meta name="twitter:image" content="https://manavportfolio.in/Images/editorial/hero-flagship.jpg" />
+  <meta name="twitter:image:alt" content="Minimalist dark design studio lit with coral and deep wine tones" />
 
   <link rel="icon" type="image/png" href="/Images/logo/favicon-manav.png" />
   <link rel="apple-touch-icon" href="/Images/logo/favicon-manav.png" />
@@ -25,22 +40,62 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap"
     rel="stylesheet" />
 
-  <link rel="preload" as="image" href="/Images/editorial/hero-flagship.jpg" />
+  <link rel="preload" as="image" href="/Images/editorial/hero-flagship.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="/css/all-css-files/lightfall.css" />
   <link rel="stylesheet" href="/css/all-css-files/design-log.css" />
 
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  <script type="application/ld+json" id="tdl-static-schema">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://manavportfolio.in/#person",
+        "name": "Manav Tyagi",
+        "jobTitle": "UI/UX Designer",
+        "url": "https://manavportfolio.in/",
+        "email": "mailto:contact@manavportfolio.in",
+        "image": "https://manavportfolio.in/Images/logo/111.jpg",
+        "sameAs": [
+          "https://www.linkedin.com/in/manavtyagi0606/",
+          "https://github.com/Manav9495"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://manavportfolio.in/#website",
+        "name": "The Design Log",
+        "url": "https://manavportfolio.in/",
+        "publisher": { "@id": "https://manavportfolio.in/#person" },
+        "inLanguage": "en-IN"
+      },
+      {
+        "@type": "Blog",
+        "@id": "https://manavportfolio.in/#blog",
+        "name": "The Design Log",
+        "url": "https://manavportfolio.in/",
+        "description": "UI/UX design patterns, design systems, AI workflows, and front-end craft by Manav Tyagi.",
+        "author": { "@id": "https://manavportfolio.in/#person" },
+        "publisher": { "@id": "https://manavportfolio.in/#person" },
+        "inLanguage": "en-IN"
+      }
+    ]
+  }
   </script>
-  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 
 <body>
   <a class="skip-link" href="#journal">Skip to articles</a>
 
-  <!-- Overlaid top bar (integrated inside the hero frame at scroll y=0, frosted glass on scroll) -->
+  <!-- WebGL2 Lightfall backdrop (disabled on mobile < 992px; radial fallback in lightfall.css) -->
+  <div id="cs-lightfall-bg" class="cs-lightfall-container" aria-hidden="true">
+    <canvas class="lightfall-canvas" aria-hidden="true"></canvas>
+  </div>
+
+  <!-- Overlaid top bar (integrated inside hero frame at scroll y=0, single-layer Liquid Glass pill on scroll) -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
       <a class="brand" href="/index.html" aria-label="The Design Log — home">
@@ -60,10 +115,9 @@
 
       <form class="header-search" id="journalSearchForm" role="search" aria-label="Search articles">
         <label class="visually-hidden" for="journalSearchInput">Search articles</label>
-        <input type="search" id="journalSearchInput" name="q" placeholder="Search articles..."
-          autocomplete="off" />
+        <input type="search" id="journalSearchInput" name="q" placeholder="Search" autocomplete="off" />
         <button type="submit" class="header-search-btn" aria-label="Search">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
             <path d="m20 20-3.5-3.5"></path>
@@ -72,8 +126,8 @@
       </form>
 
       <div class="header-actions">
-        <a class="header-meta-link" href="#journal" title="Jump to all 25 articles">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"
+        <a class="header-meta-link" href="#journal" aria-label="Jump to all 25 articles">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path>
@@ -85,7 +139,7 @@
         </a>
         <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false"
           aria-controls="mobileDrawer" aria-label="Open menu">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"
             stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -99,9 +153,9 @@
     <div class="mobile-drawer" id="mobileDrawer" hidden>
       <form class="mobile-search" id="mobileSearchForm" role="search" aria-label="Search articles">
         <label class="visually-hidden" for="mobileSearchInput">Search articles</label>
-        <input type="search" id="mobileSearchInput" placeholder="Search articles..." autocomplete="off" />
+        <input type="search" id="mobileSearchInput" placeholder="Search" autocomplete="off" />
         <button type="submit" aria-label="Search">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
             <path d="m20 20-3.5-3.5"></path>
@@ -114,8 +168,8 @@
         <a href="#topics">Topics</a>
         <a href="#editorial">About</a>
         <a class="drawer-cta" href="https://manavportfolio.in/" target="_blank" rel="noopener noreferrer">
-          Visit manavportfolio.in
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+          <span>manavportfolio.in</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M7 17 17 7"></path>
             <path d="M7 7h10v10"></path>
@@ -127,16 +181,17 @@
 
   <main id="top" class="page-shell">
     <!-- 1. Featured Hero Carousel Frame -->
-    <section class="hero-frame" aria-roledescription="carousel" aria-label="Featured articles" id="heroCarousel">
-      <div class="carousel-controls" aria-hidden="false">
+    <section class="hero-frame cs-glass-bezel" aria-roledescription="carousel" aria-label="Featured articles"
+      id="heroCarousel">
+      <div class="carousel-controls">
         <button type="button" class="carousel-arrow" data-direction="previous" aria-label="Previous featured article">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6"></path>
           </svg>
         </button>
         <button type="button" class="carousel-arrow" data-direction="next" aria-label="Next featured article">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m9 18 6-6-6-6"></path>
           </svg>
@@ -147,8 +202,9 @@
         <!-- Populated from blogPosts in /js/design-log.js with Slide 1 SSR fallback -->
         <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 of 4"
           data-marker-name="Featured article 1: The Rise of Vibe Coding">
-          <img class="hero-slide-img" src="/Images/editorial/hero-flagship.jpg"
-            alt="Moody minimalist design studio lit with warm coral and wine tones" fetchpriority="high" />
+          <img class="hero-slide-img" src="/Images/editorial/hero-flagship.jpg" width="1344" height="756"
+            alt="Minimalist dark design studio lit with warm coral and deep wine tones" fetchpriority="high"
+            decoding="async" />
           <div class="hero-scrim" aria-hidden="true"></div>
           <div class="hero-content">
             <div class="hero-copy">
@@ -162,7 +218,7 @@
               </p>
             </div>
             <div class="hero-author">
-              <img src="/Images/logo/111.jpg" alt="Manav Tyagi" width="38" height="38" />
+              <img src="/Images/logo/111.jpg" alt="Manav Tyagi" width="40" height="40" decoding="async" />
               <div class="hero-author-meta">
                 <span class="hero-author-name">Manav Tyagi</span>
                 <span class="hero-author-date">Jun 02, 2026 &bull; 10 min read</span>
@@ -176,7 +232,7 @@
         <nav class="hero-markers" id="heroMarkers" aria-label="Choose featured article"></nav>
         <a class="hero-read-cue" id="heroReadCue" href="/blog/25th-blog.html">
           <span>Read story</span>
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14"></path>
             <path d="m13 5 7 7-7 7"></path>
@@ -188,11 +244,15 @@
       <div class="header-sentinel" id="headerSentinel" aria-hidden="true"></div>
     </section>
 
-    <!-- 2. Journal Intro + 3. Filter / Sort Controls + 4. 3-Column Article Grid -->
+    <!-- 2. Journal Intro (Unified Rule Book Section Header) + 3. Controls + 4. 3x3 Article Grid -->
     <section class="journal-section" id="journal" aria-labelledby="journalHeading">
-      <div class="journal-header">
-        <h2 id="journalHeading" class="journal-title">Journal</h2>
-        <p class="journal-subtitle">
+      <div class="cs-section-header">
+        <span class="cs-section-label">
+          <span class="badge-dot" aria-hidden="true"></span>
+          THE DESIGN LOG
+        </span>
+        <h2 id="journalHeading" class="cs-section-title">Journal</h2>
+        <p class="cs-section-desc">
           Notes on UI/UX patterns, design systems, AI workflows, and the psychology behind products people trust.
         </p>
       </div>
@@ -209,7 +269,7 @@
         </div>
 
         <div class="sort-control">
-          <label for="sortSelect" class="sort-label">Sort by:</label>
+          <label for="sortSelect" class="sort-label">Sort by</label>
           <select id="sortSelect" name="sort" class="sort-select">
             <button>
               <selectedcontent></selectedcontent>
@@ -236,12 +296,12 @@
       <nav class="pagination" id="pagination" aria-label="Articles pagination"></nav>
     </section>
 
-    <!-- 5. Asymmetric Editorial Bento Band (mirrors reference lower split) -->
+    <!-- 5. Asymmetric Editorial Bento Band -->
     <section class="editorial-bento" id="editorial" aria-label="Portfolio and journal overview">
       <div class="bento-stack">
-        <div class="bento-cta-card">
+        <div class="bento-cta-card cs-glass-card">
           <div class="bento-icon-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"
               stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"></circle>
               <path d="M3 12h18"></path>
@@ -254,8 +314,8 @@
             <p>Case studies, design systems, and shipped products on manavportfolio.in.</p>
             <a class="btn-cta-ivory bento-btn" href="https://manavportfolio.in/" target="_blank"
               rel="noopener noreferrer">
-              <span>Visit Portfolio</span>
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+              <span>Visit portfolio</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"></path>
                 <path d="m13 5 7 7-7 7"></path>
@@ -265,19 +325,19 @@
         </div>
 
         <a class="bento-stat-card" href="#journal">
-          <img src="/Images/editorial/bento-archive.jpg"
-            alt="Minimalist matte-black sketchbook and coral bookmark on dark stone" loading="lazy" />
+          <img src="/Images/editorial/bento-archive.jpg" width="1344" height="756"
+            alt="Minimalist matte-black sketchbook and coral bookmark on dark stone" loading="lazy" decoding="async" />
           <div class="bento-stat-scrim" aria-hidden="true"></div>
           <div class="bento-stat-copy">
-            <span class="bento-stat-label">Articles Available</span>
+            <span class="bento-stat-label">Articles available</span>
             <span class="bento-stat-value" id="totalArticlesStat">25</span>
           </div>
         </a>
       </div>
 
       <div class="bento-feature-card">
-        <img src="/Images/editorial/bento-panoramic.jpg"
-          alt="Sculptural smoked glass planes lit in warm coral and deep wine tones" loading="lazy" />
+        <img src="/Images/editorial/bento-panoramic.jpg" width="1344" height="756"
+          alt="Sculptural smoked glass planes lit in warm coral and deep wine tones" loading="lazy" decoding="async" />
         <div class="bento-feature-scrim" aria-hidden="true"></div>
         <h2 class="bento-feature-quote">Beyond interfaces, crafting systems that earn trust</h2>
       </div>
@@ -285,7 +345,7 @@
   </main>
 
   <!-- 6. Rounded Deep Dark Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer cs-glass-card">
     <div class="footer-top">
       <div class="footer-brand-col">
         <a class="brand footer-brand" href="/index.html" aria-label="The Design Log — home">
@@ -304,7 +364,7 @@
       <div class="footer-col">
         <h3>Topics</h3>
         <ul>
-          <li><a href="#journal" data-footer-filter="all">All Articles</a></li>
+          <li><a href="#journal" data-footer-filter="all">All articles</a></li>
           <li><a href="#journal" data-footer-filter="design">Design</a></li>
           <li><a href="#journal" data-footer-filter="technology">Technology</a></li>
           <li><a href="#journal" data-footer-filter="development">Development</a></li>
@@ -315,18 +375,18 @@
         <h3>Explore</h3>
         <ul>
           <li><a href="https://manavportfolio.in/" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
-          <li><a href="/blog/25th-blog.html">Latest Post</a></li>
-          <li><a href="/blog/17th-blog.html">Design Systems Guide</a></li>
-          <li><a href="mailto:contact@manavportfolio.in">Email Manav</a></li>
+          <li><a href="/blog/25th-blog.html">Latest post</a></li>
+          <li><a href="/blog/17th-blog.html">Design systems guide</a></li>
+          <li><a href="mailto:contact@manavportfolio.in">Email</a></li>
         </ul>
       </div>
 
       <div class="footer-col footer-newsletter-col">
-        <h3>Get Updates</h3>
+        <h3>Get updates</h3>
         <form class="newsletter-form" id="newsletterForm" novalidate>
           <label class="visually-hidden" for="newsletterEmail">Email address</label>
-          <input type="email" id="newsletterEmail" name="email" placeholder="Enter your email"
-            autocomplete="email" required />
+          <input type="email" id="newsletterEmail" name="email" placeholder="Email address" autocomplete="email"
+            required />
           <button type="submit" class="btn-cta-ivory newsletter-btn" id="newsletterBtn">Subscribe</button>
         </form>
         <p class="newsletter-feedback" id="newsletterFeedback" role="status" aria-live="polite" hidden></p>
@@ -346,15 +406,14 @@
             </svg>
           </a>
           <a href="mailto:contact@manavportfolio.in" aria-label="Email Manav Tyagi">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="2" y="4" width="20" height="16" rx="2"></rect>
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
             </svg>
           </a>
-          <a href="https://manavportfolio.in/" target="_blank" rel="noopener noreferrer"
-            aria-label="manavportfolio.in">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"
+          <a href="https://manavportfolio.in/" target="_blank" rel="noopener noreferrer" aria-label="manavportfolio.in">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9"></circle>
               <path d="M3 12h18"></path>
@@ -367,26 +426,21 @@
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; <span id="footerYear">2026</span> The Design Log. Powered by
-        <a href="https://manavportfolio.in/" target="_blank" rel="noopener noreferrer">manavportfolio.in</a>. All rights
-        reserved.
-      </p>
+      <p>&copy; <span id="footerYear">2026</span> The Design Log &middot; Powered by
+        <a href="https://manavportfolio.in/" target="_blank" rel="noopener noreferrer">manavportfolio.in</a></p>
       <div class="footer-legal">
+        <a href="/LICENSES.md">Licenses</a>
         <a href="#top">Back to top</a>
         <a href="mailto:contact@manavportfolio.in">Contact</a>
       </div>
     </div>
   </footer>
 
-  <!-- Reuse single canonical blogPosts array from /js/blog.js (inert when legacy IDs are absent) -->
+  <!-- Shared engines & canonical blogPosts data -->
+  <script src="/js/lightfall.js" defer></script>
   <script src="/js/blog.js" defer></script>
   <script src="/js/design-log.js" defer></script>
   <script src="/js/seo.js" defer></script>
-
-  <script>
-    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 
 </html>

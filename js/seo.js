@@ -1,3 +1,4 @@
+/* MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. */
 /**
  * seo.js — Manav Tyagi Portfolio SEO Enhancer
  * -----------------------------------------------
@@ -20,16 +21,15 @@
     url: "https://manavportfolio.in",
     author: "Manav Tyagi",
     logo: "https://manavportfolio.in/Images/logo/favicon-manav.png",
-    defaultImage: "https://manavportfolio.in/Images/Hero.png",
+    defaultImage: "https://manavportfolio.in/Images/editorial/hero-flagship.jpg",
     description:
-      "Manav Tyagi — UI/UX Designer & Web Technologist crafting high-end digital experiences, strategic design systems, and innovative web architecture.",
-    jobTitle: "UI/UX Designer & Web Technologist",
+      "The Design Log — UI/UX design patterns, design systems, AI workflows, and front-end craft by Manav Tyagi, UI/UX Designer.",
+    jobTitle: "UI/UX Designer",
     sameAs: [
-      "https://www.linkedin.com/in/manavtyagi",
-      "https://github.com/manavtyagi",
-      "https://instagram.com/manavtyagi",
+      "https://www.linkedin.com/in/manavtyagi0606/",
+      "https://github.com/Manav9495",
     ],
-    email: "mailto:manavtyagi@manavportfolio.in",
+    email: "mailto:contact@manavportfolio.in",
   };
 
   /* ============================================================
@@ -107,6 +107,9 @@
       SITE.description;
     const canonical = getCanonical();
 
+    // Skip overwriting social meta on pages with complete static Open Graph tags
+    if (document.getElementById("tdl-static-schema")) return;
+
     // Open Graph
     setMeta("property", "og:type", "website");
     setMeta("property", "og:site_name", SITE.name);
@@ -123,7 +126,6 @@
     setMeta("name", "twitter:title", title);
     setMeta("name", "twitter:description", desc);
     setMeta("name", "twitter:image", SITE.defaultImage);
-    setMeta("name", "twitter:creator", "@manavtyagi");
   }
 
   /* ============================================================
@@ -320,6 +322,9 @@
     injectCanonical();
     injectSocialMeta();
     injectExtraMetaTags();
+    // Avoid duplicating JSON-LD when the page ships static schema
+    if (document.getElementById("tdl-static-schema")) return;
+
     injectPersonSchema();
     injectWebsiteSchema();
     injectWebPageSchema();
@@ -327,7 +332,17 @@
 
     // Page-specific schemas
     if (pageType === "home") {
-      injectProfileSchema();
+      injectSchema({
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "@id": SITE.url + "/#blog",
+        url: SITE.url + "/",
+        name: SITE.name,
+        description: SITE.description,
+        author: { "@id": SITE.url + "/#person" },
+        publisher: { "@id": SITE.url + "/#person" },
+        inLanguage: "en-IN",
+      });
     } else if (pageType === "projects") {
       injectCreativeWorkSchema();
     }

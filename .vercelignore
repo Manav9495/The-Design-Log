@@ -1,0 +1,6 @@
+# Exclude development-only skill registry & rule book governance scripts from web deploy
+skills/
+skills-lock.json
+scripts/
+LICENSES/
+.agents/

@@ -1,11 +1,13 @@
+/* MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. */
 /**
  * The Design Log — Main Editorial Journal Controller
  * Features:
+ *   - WebGL2 Lightfall backdrop mount (idempotent, respects reduced motion & mobile)
  *   - Looping scroll-snap hero carousel (CSS order parking + scrollend)
  *   - Topic filter tabs, live search, sort (<select> + moveBefore / view transitions)
  *   - 3x3 pagination (9 posts per page)
  *   - Scroll-aware overlaid header
- *   - Accessible live-region announcements & newsletter feedback
+ *   - Accessible live-region announcements & newsletter validation
  */
 
 (() => {
@@ -58,6 +60,39 @@
 
   function prefersReducedMotion() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  /* ----------------------------------------------------------------------
+     0. Lightfall WebGL2 Backdrop (Rule Book shared skill, idempotent)
+     ---------------------------------------------------------------------- */
+  function initLightfallBackdrop() {
+    const mount = qs('#cs-lightfall-bg');
+    if (!mount || mount.dataset.lightfallBound === 'true') return;
+    if (prefersReducedMotion() || typeof window.initLightfall !== 'function') return;
+
+    mount.dataset.lightfallBound = 'true';
+    window.initLightfall(mount, {
+      colors: ['#ff5757', '#ff7070', '#ff3344', '#ff8a8a', '#e04848'],
+      backgroundColor: '#200608',
+      speed: 0.035,
+      streakCount: 2,
+      streakWidth: 0.42,
+      twinkle: 0.2,
+      backgroundGlow: 0.06,
+      headGlow: 0.48,
+      bloom: 0.18,
+      mouseInteraction: false,
+      holdToWarp: false,
+      intro: false,
+      streakLength: 1.0,
+      density: 0.28,
+      glow: 0.65,
+      depth: 0.5,
+      zoom: 3.0,
+      fade: 0.1,
+      opacity: 0.68,
+      lightMode: false,
+    });
   }
 
   /* ----------------------------------------------------------------------
@@ -134,7 +169,6 @@
 
     if (!featured.length) return;
 
-    // Render all slides inside the track (replacing SSR fallback cleanly)
     track.innerHTML = featured
       .map(({ post, heroImage, alt }, idx) => {
         const cat = titleCase(post.categories[0]);
@@ -145,7 +179,8 @@
             data-index="${idx}"
             data-href="${escapeAttr(post.linkReadMore)}"
             data-marker-name="Featured article ${idx + 1}: ${escapeAttr(post.title)}">
-            <img class="hero-slide-img" src="${escapeAttr(heroImage)}" alt="${escapeAttr(alt)}" ${priorityAttr} />
+            <img class="hero-slide-img" src="${escapeAttr(heroImage)}" width="1344" height="756"
+              alt="${escapeAttr(alt)}" decoding="async" ${priorityAttr} />
             <div class="hero-scrim" aria-hidden="true"></div>
             <div class="hero-content">
               <div class="hero-copy">
@@ -156,7 +191,8 @@
                 <p class="hero-excerpt">${escapeHtml(post.excerpt)}</p>
               </div>
               <div class="hero-author">
-                <img src="${escapeAttr(post.author.avatar)}" alt="${escapeAttr(post.author.name)}" width="40" height="40" />
+                <img src="${escapeAttr(post.author.avatar)}" alt="${escapeAttr(post.author.name)}"
+                  width="40" height="40" decoding="async" />
                 <div class="hero-author-meta">
                   <span class="hero-author-name">${escapeHtml(post.author.name)}</span>
                   <span class="hero-author-date">${escapeHtml(post.date)} &bull; ${escapeHtml(post.readTime)}</span>
@@ -176,7 +212,6 @@
       track.style.setProperty('--children-count', String(total));
     }
 
-    // Build marker buttons
     markersNav.innerHTML = slides
       .map(
         (slide, idx) =>
@@ -325,13 +360,11 @@
       }
     }
 
-    // Initialize parking on load silently
     if (canLoop) {
       parkWithCompensation(0, { lockOverflow: false });
     }
     setActiveMarker(0);
 
-    // Live marker update throttled per frame
     track.addEventListener('scroll', () => {
       if (pendingTarget !== null) return;
       if (rafId) return;
@@ -345,7 +378,6 @@
       });
     }, { passive: true });
 
-    // Settle detection: scrollend with fallback
     if ('onscrollend' in window) {
       track.addEventListener('scrollend', handleSettle);
     } else {
@@ -381,7 +413,7 @@
       });
     });
 
-    // Subtle autoplay (respects reduced motion, hover, focus, tab visibility)
+    // Respect reduced motion, hover, focus, and tab visibility
     let isPaused = false;
     const startAutoplay = () => {
       if (prefersReducedMotion() || total < 2) return;
@@ -438,13 +470,14 @@
 
     a.innerHTML = `
       <article class="article-card">
-        <img class="card-media-img" src="${escapeAttr(post.image)}" alt="${escapeAttr(post.title)}" loading="lazy" decoding="async" />
+        <img class="card-media-img" src="${escapeAttr(post.image)}" width="600" height="400"
+          alt="${escapeAttr(post.title)}" loading="lazy" decoding="async" />
         <span class="card-category-pill">${escapeHtml(mainCat)}</span>
         <div class="card-meta">${escapeHtml(post.date)} &bull; ${escapeHtml(post.readTime)}</div>
         <h3 class="card-title">${escapeHtml(post.title)}</h3>
         <p class="card-excerpt">${escapeHtml(post.excerpt)}</p>
         <footer class="card-author">
-          <img src="${escapeAttr(post.author.avatar)}" alt="" width="28" height="28" loading="lazy" />
+          <img src="${escapeAttr(post.author.avatar)}" alt="" width="28" height="28" loading="lazy" decoding="async" />
           <span>${escapeHtml(post.author.name)}</span>
         </footer>
       </article>
@@ -488,7 +521,6 @@
     const start = (state.page - 1) * POSTS_PER_PAGE;
     const pagePosts = filtered.slice(start, start + POSTS_PER_PAGE);
 
-    // Search indicator
     if (queryBar && queryText) {
       if (state.query.trim()) {
         queryBar.hidden = false;
@@ -500,7 +532,6 @@
       }
     }
 
-    // Check if we can cleanly reorder existing cards in place (pure sort on same page set)
     const existingCards = qsa('.article-link', grid);
     const existingIds = new Set(existingCards.map((el) => el.dataset.postId));
     const sameSet =
@@ -516,7 +547,7 @@
       grid.innerHTML = `
         <div class="empty-state">
           <h3>No matching articles</h3>
-          <p>Try a different keyword or switch back to all topics.</p>
+          <p>Try another keyword or view all topics.</p>
           <button type="button" class="btn-cta-ivory" id="emptyResetBtn">Show all articles</button>
         </div>
       `;
@@ -534,7 +565,6 @@
       grid.replaceChildren(frag);
     }
 
-    // Pagination
     if (pagination) {
       if (totalPages <= 1) {
         pagination.innerHTML = '';
@@ -545,7 +575,7 @@
         buttons.push(`
           <button type="button" class="page-btn" data-page="${state.page - 1}"
             aria-label="Previous page"${state.page === 1 ? ' disabled' : ''}>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m15 18-6-6 6-6"></path>
             </svg>
@@ -560,7 +590,7 @@
         buttons.push(`
           <button type="button" class="page-btn" data-page="${state.page + 1}"
             aria-label="Next page"${state.page === totalPages ? ' disabled' : ''}>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m9 18 6-6-6-6"></path>
             </svg>
@@ -582,10 +612,10 @@
     if (announce && status) {
       const sortLabel = qs('#sortSelect')?.selectedOptions?.[0]?.textContent || state.sort;
       if (filtered.length === 0) {
-        status.textContent = 'No articles match your current filter.';
+        status.textContent = 'No articles match your current filter';
       } else {
         const end = Math.min(start + pagePosts.length, filtered.length);
-        status.textContent = `Showing ${start + 1}–${end} of ${filtered.length} articles, sorted by ${sortLabel}.`;
+        status.textContent = `Showing ${start + 1}–${end} of ${filtered.length} articles, sorted by ${sortLabel}`;
       }
     }
 
@@ -610,13 +640,11 @@
   }
 
   function initJournalControls() {
-    // Dynamic stats
     const totalStat = qs('#totalArticlesStat');
     const navCount = qs('#navPostCount');
     if (totalStat && posts.length) totalStat.textContent = String(posts.length);
     if (navCount && posts.length) navCount.textContent = String(posts.length);
 
-    // Filter tabs
     qsa('.filter-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
         const filter = btn.dataset.filter;
@@ -628,7 +656,6 @@
       });
     });
 
-    // Footer topic links
     qsa('[data-footer-filter]').forEach((link) => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
@@ -639,14 +666,12 @@
       });
     });
 
-    // Sort select
     const sortSelect = qs('#sortSelect');
     sortSelect?.addEventListener('change', () => {
       state.sort = sortSelect.value;
       renderJournal({ announce: true, animateReorder: true });
     });
 
-    // Search forms (desktop + mobile)
     const bindSearch = (formId, inputId) => {
       const form = qs(formId);
       const input = qs(inputId);
@@ -679,7 +704,6 @@
       qs('#journalSearchInput')?.focus();
     });
 
-    // Initial render
     renderJournal();
   }
 
@@ -701,19 +725,20 @@
       feedback.hidden = false;
 
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        feedback.textContent = 'Please enter a valid email address.';
+        feedback.textContent = 'Enter a valid email address';
         input.focus();
         return;
       }
 
       feedback.textContent =
-        'Newsletter signup is not wired to a mailing service yet. Reach out at contact@manavportfolio.in to stay in the loop.';
+        'Newsletter signup is not connected to a mailing service yet. Write to contact@manavportfolio.in to stay updated.';
       form.reset();
     });
   }
 
   /* Boot */
   function boot() {
+    initLightfallBackdrop();
     initHeader();
     initHeroCarousel();
     initJournalControls();
