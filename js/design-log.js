@@ -3,23 +3,18 @@
  * The Design Log — Main Editorial Journal Controller
  * Features:
  *   - WebGL2 Lightfall backdrop mount (idempotent, respects reduced motion & mobile)
- *   - Looping scroll-snap hero carousel (CSS order parking + scrollend)
+ *   - Live hero metrics & scroll-driven animation fallback for older browsers
+ *   - Expandable header search and mobile navigation drawer
  *   - Topic filter tabs, live search, sort (<select> + moveBefore / view transitions)
  *   - 3x3 pagination (9 posts per page)
- *   - Scroll-aware overlaid header
  *   - Accessible live-region announcements & newsletter validation
  */
 
 (() => {
   'use strict';
 
-  const POSTS_PER_PAGE = 9;
-  const FEATURED_CONFIG = [
-    { id: 25, heroImage: './Images/editorial/hero-flagship.jpg', alt: 'Minimalist dark design studio with warm coral and wine lighting' },
-    { id: 22, heroImage: './Images/blog-banner-img/blogs-banner/blog-22.png', alt: 'Designer workspace exploring multi-screen layouts on a dark monitor' },
-    { id: 10, heroImage: './Images/blog-banner-img/blogs-banner/blog-10.png', alt: 'Refractive translucent glass UI panels suspended in architectural light' },
-    { id: 17, heroImage: './Images/blog-banner-img/blogs-banner/blog-17.png', alt: 'Isometric diagram of color tokens, typography, and component primitives' },
-  ];
+  const BATCH_SIZE = 9;
+  const HERO_SCROLL_DISTANCE = 420;
 
   const posts = (typeof blogPosts !== 'undefined' && Array.isArray(blogPosts))
     ? blogPosts.map((p) => ({
@@ -34,8 +29,10 @@
     filter: 'all',
     sort: 'newest',
     query: '',
-    page: 1,
+    loaded: BATCH_SIZE,
   };
+
+  let infiniteObserver = null;
 
   /* Helpers */
   const qs = (sel, root = document) => root.querySelector(sel);
@@ -96,13 +93,16 @@
   }
 
   /* ----------------------------------------------------------------------
-     1. Overlaid Header Scroll State & Mobile Drawer
+     1. Overlaid Header, Search Toggle & Mobile Drawer
      ---------------------------------------------------------------------- */
   function initHeader() {
     const header = qs('#siteHeader');
     const sentinel = qs('#headerSentinel');
     const toggle = qs('#mobileMenuToggle');
     const drawer = qs('#mobileDrawer');
+    const searchToggle = qs('#searchToggleBtn');
+    const searchPanel = qs('#headerSearchPanel');
+    const searchInput = qs('#journalSearchInput');
 
     if (header && sentinel && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(
@@ -118,6 +118,31 @@
       }, { passive: true });
     }
 
+    const closeSearch = () => {
+      if (!searchPanel || !searchToggle) return;
+      searchPanel.hidden = true;
+      searchToggle.setAttribute('aria-expanded', 'false');
+    };
+
+    if (searchToggle && searchPanel) {
+      searchToggle.addEventListener('click', () => {
+        const isOpen = !searchPanel.hidden;
+        if (isOpen) {
+          closeSearch();
+        } else {
+          searchPanel.hidden = false;
+          searchToggle.setAttribute('aria-expanded', 'true');
+          requestAnimationFrame(() => searchInput?.focus());
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!searchPanel.hidden && !header?.contains(e.target)) {
+          closeSearch();
+        }
+      });
+    }
+
     if (toggle && drawer) {
       const closeDrawer = () => {
         drawer.hidden = true;
@@ -130,6 +155,7 @@
         if (isOpen) {
           closeDrawer();
         } else {
+          closeSearch();
           drawer.hidden = false;
           toggle.setAttribute('aria-expanded', 'true');
           toggle.setAttribute('aria-label', 'Close menu');
@@ -141,297 +167,54 @@
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !drawer.hidden) {
-          closeDrawer();
-          toggle.focus();
+        if (e.key === 'Escape') {
+          if (!drawer.hidden) {
+            closeDrawer();
+            toggle.focus();
+          } else if (searchPanel && !searchPanel.hidden) {
+            closeSearch();
+            searchToggle?.focus();
+          }
         }
       });
     }
   }
 
   /* ----------------------------------------------------------------------
-     2. Hero Featured Carousel (native scroll-snap + CSS order looping)
+     2. Hero Live Metrics & Scroll-Driven Fallback
      ---------------------------------------------------------------------- */
-  function initHeroCarousel() {
-    const carousel = qs('#heroCarousel');
-    const track = qs('#heroTrack');
-    const markersNav = qs('#heroMarkers');
-    const statusEl = qs('#heroStatus');
-    const readCue = qs('#heroReadCue');
-    if (!carousel || !track || !markersNav || !posts.length) return;
+  function initHeroStats() {
+    if (!posts.length) return;
+    const topics = new Set();
+    let totalMinutes = 0;
+    posts.forEach((p) => {
+      p.categories.forEach((c) => topics.add(c));
+      totalMinutes += p.minutes;
+    });
+    const statPosts = qs('#heroStatPosts');
+    const statTopics = qs('#heroStatTopics');
+    const statMinutes = qs('#heroStatMinutes');
+    if (statPosts) statPosts.textContent = String(posts.length);
+    if (statTopics) statTopics.textContent = String(topics.size);
+    if (statMinutes) statMinutes.textContent = `${totalMinutes}m`;
+  }
 
-    const featured = FEATURED_CONFIG
-      .map((cfg) => {
-        const post = posts.find((p) => p.id === cfg.id);
-        return post ? { post, heroImage: cfg.heroImage, alt: cfg.alt } : null;
-      })
-      .filter(Boolean);
+  function initHeroScrollFallback() {
+    const hero = qs('#heroStage');
+    if (!hero || prefersReducedMotion()) return;
+    if (CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)')) return;
 
-    if (!featured.length) return;
-
-    track.innerHTML = featured
-      .map(({ post, heroImage, alt }, idx) => {
-        const cat = titleCase(post.categories[0]);
-        const priorityAttr = idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
-        return `
-          <article class="hero-slide" role="group" aria-roledescription="slide"
-            aria-label="${idx + 1} of ${featured.length}"
-            data-index="${idx}"
-            data-href="${escapeAttr(post.linkReadMore)}"
-            data-marker-name="Featured article ${idx + 1}: ${escapeAttr(post.title)}">
-            <img class="hero-slide-img" src="${escapeAttr(heroImage)}" width="1344" height="756"
-              alt="${escapeAttr(alt)}" decoding="async" ${priorityAttr} />
-            <div class="hero-scrim" aria-hidden="true"></div>
-            <div class="hero-content">
-              <div class="hero-copy">
-                <span class="hero-badge"><span class="badge-dot" aria-hidden="true"></span>${escapeHtml(cat)}</span>
-                <${idx === 0 ? 'h1' : 'h2'} class="hero-title">
-                  <a href="${escapeAttr(post.linkReadMore)}">${escapeHtml(post.title)}</a>
-                </${idx === 0 ? 'h1' : 'h2'}>
-                <p class="hero-excerpt">${escapeHtml(post.excerpt)}</p>
-              </div>
-              <div class="hero-author">
-                <img src="${escapeAttr(post.author.avatar)}" alt="${escapeAttr(post.author.name)}"
-                  width="40" height="40" decoding="async" />
-                <div class="hero-author-meta">
-                  <span class="hero-author-name">${escapeHtml(post.author.name)}</span>
-                  <span class="hero-author-date">${escapeHtml(post.date)} &bull; ${escapeHtml(post.readTime)}</span>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
-
-    const slides = qsa('.hero-slide', track);
-    const total = slides.length;
-    const canLoop = total >= 3;
-
-    if (!CSS.supports('order: sibling-count()')) {
-      track.style.setProperty('--children-count', String(total));
-    }
-
-    markersNav.innerHTML = slides
-      .map(
-        (slide, idx) =>
-          `<button type="button" class="hero-marker" data-slide="${idx}" aria-label="${escapeAttr(slide.dataset.markerName)}"${idx === 0 ? ' aria-current="true"' : ''}></button>`
-      )
-      .join('');
-
-    const markerBtns = qsa('.hero-marker', markersNav);
-    const prevBtn = qs('[data-direction="previous"]', carousel);
-    const nextBtn = qs('[data-direction="next"]', carousel);
-
-    let currentIdx = 0;
-    let settledIdx = 0;
-    let pendingTarget = null;
-    let queuedDirection = null;
-    let scrollStartLeft = null;
     let rafId = 0;
-    let autoplayTimer = null;
+    const update = () => {
+      rafId = 0;
+      const progress = Math.min(1, Math.max(0, window.scrollY / HERO_SCROLL_DISTANCE));
+      hero.style.setProperty('--hero-p', progress.toFixed(4));
+    };
 
-    function getVisualSlides() {
-      return [...slides].sort((a, b) => {
-        const oa = parseInt(getComputedStyle(a).order, 10) || 0;
-        const ob = parseInt(getComputedStyle(b).order, 10) || 0;
-        return oa - ob || Number(a.dataset.index) - Number(b.dataset.index);
-      });
-    }
-
-    function getNearestSlide() {
-      const center = track.scrollLeft + track.clientWidth / 2;
-      let best = slides[0];
-      let bestDist = Infinity;
-      for (const slide of slides) {
-        const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-        const dist = Math.abs(slideCenter - center);
-        if (dist < bestDist) {
-          bestDist = dist;
-          best = slide;
-        }
-      }
-      return best;
-    }
-
-    function setActiveMarker(idx) {
-      markerBtns.forEach((btn, i) => {
-        if (i === idx) btn.setAttribute('aria-current', 'true');
-        else btn.removeAttribute('aria-current');
-      });
-      if (readCue && slides[idx]) {
-        readCue.href = slides[idx].dataset.href || '#journal';
-      }
-    }
-
-    function scrollToSlide(slide, instant = false) {
-      const delta = (slide.offsetLeft + slide.offsetWidth / 2) - (track.scrollLeft + track.clientWidth / 2);
-      track.scrollBy({
-        left: delta,
-        behavior: instant || prefersReducedMotion() ? 'instant' : 'smooth',
-      });
-    }
-
-    function parkWithCompensation(newCurrentValue, { lockOverflow = true } = {}) {
-      const anchor = slides[currentIdx];
-      const before = anchor.offsetLeft;
-      const prevSnap = track.style.scrollSnapType;
-      const prevBehavior = track.style.scrollBehavior;
-      track.style.scrollSnapType = 'none';
-      track.style.scrollBehavior = 'auto';
-      if (lockOverflow) track.style.overflowX = 'hidden';
-
-      if (newCurrentValue === null) {
-        track.style.removeProperty('--current');
-      } else {
-        track.style.setProperty('--current', String(newCurrentValue));
-      }
-
-      const after = anchor.offsetLeft;
-      if (after !== before) {
-        track.scrollLeft += after - before;
-      }
-
-      track.style.scrollSnapType = prevSnap || '';
-      track.style.scrollBehavior = prevBehavior || '';
-      if (lockOverflow) {
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            track.style.overflowX = '';
-          });
-        });
-      }
-    }
-
-    function stepDirection(dir) {
-      if (pendingTarget !== null && !track.style.getPropertyValue('--current') && canLoop) {
-        queuedDirection = dir;
-        return;
-      }
-
-      const visual = getVisualSlides();
-      const baseSlide = pendingTarget !== null ? slides[pendingTarget] : getNearestSlide();
-      const pos = visual.indexOf(baseSlide);
-      let nextPos = dir === 'next' ? pos + 1 : pos - 1;
-      if (nextPos < 0 || nextPos >= visual.length) {
-        if (!canLoop) return;
-        nextPos = (nextPos + visual.length) % visual.length;
-      }
-
-      const target = visual[nextPos];
-      const idx = Number(target.dataset.index);
-      pendingTarget = idx;
-      scrollStartLeft = track.scrollLeft;
-      setActiveMarker(idx);
-      scrollToSlide(target);
-    }
-
-    function handleSettle() {
-      if (pendingTarget !== null && scrollStartLeft !== null && Math.abs(track.scrollLeft - scrollStartLeft) < 2) {
-        return;
-      }
-
-      const nearest = getNearestSlide();
-      const idx = Number(nearest.dataset.index);
-      currentIdx = idx;
-      pendingTarget = null;
-      scrollStartLeft = null;
-
-      if (canLoop) {
-        const currentProp = track.style.getPropertyValue('--current');
-        if (currentProp === '' || Number(currentProp) !== idx) {
-          parkWithCompensation(idx, { lockOverflow: queuedDirection === null });
-        }
-      }
-
-      setActiveMarker(idx);
-
-      if (idx !== settledIdx) {
-        settledIdx = idx;
-        if (statusEl) {
-          statusEl.textContent = `Slide ${idx + 1} of ${total}: ${featured[idx].post.title}`;
-        }
-      }
-
-      if (queuedDirection) {
-        const dir = queuedDirection;
-        queuedDirection = null;
-        stepDirection(dir);
-      }
-    }
-
-    if (canLoop) {
-      parkWithCompensation(0, { lockOverflow: false });
-    }
-    setActiveMarker(0);
-
-    track.addEventListener('scroll', () => {
-      if (pendingTarget !== null) return;
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        rafId = 0;
-        const idx = Number(getNearestSlide().dataset.index);
-        if (idx !== currentIdx) {
-          currentIdx = idx;
-          setActiveMarker(idx);
-        }
-      });
+    window.addEventListener('scroll', () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
     }, { passive: true });
-
-    if ('onscrollend' in window) {
-      track.addEventListener('scrollend', handleSettle);
-    } else {
-      let debounce;
-      track.addEventListener('scroll', () => {
-        clearTimeout(debounce);
-        debounce = setTimeout(handleSettle, 140);
-      }, { passive: true });
-    }
-
-    prevBtn?.addEventListener('click', () => {
-      stepDirection('previous');
-      restartAutoplay();
-    });
-
-    nextBtn?.addEventListener('click', () => {
-      stepDirection('next');
-      restartAutoplay();
-    });
-
-    markerBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.slide);
-        if (idx === currentIdx && pendingTarget === null) return;
-        pendingTarget = idx;
-        scrollStartLeft = track.scrollLeft;
-        setActiveMarker(idx);
-        if (canLoop) {
-          parkWithCompensation(null, { lockOverflow: false });
-        }
-        scrollToSlide(slides[idx]);
-        restartAutoplay();
-      });
-    });
-
-    // Respect reduced motion, hover, focus, and tab visibility
-    let isPaused = false;
-    const startAutoplay = () => {
-      if (prefersReducedMotion() || total < 2) return;
-      clearInterval(autoplayTimer);
-      autoplayTimer = setInterval(() => {
-        if (!isPaused && !document.hidden) stepDirection('next');
-      }, 6500);
-    };
-    const restartAutoplay = () => {
-      clearInterval(autoplayTimer);
-      startAutoplay();
-    };
-
-    carousel.addEventListener('mouseenter', () => { isPaused = true; });
-    carousel.addEventListener('mouseleave', () => { isPaused = false; });
-    carousel.addEventListener('focusin', () => { isPaused = true; });
-    carousel.addEventListener('focusout', () => { isPaused = false; });
-    startAutoplay();
+    update();
   }
 
   /* ----------------------------------------------------------------------
@@ -506,20 +289,20 @@
     }
   }
 
-  function renderJournal({ announce = false, scrollToTop = false, animateReorder = false } = {}) {
+  function renderJournal({ announce = false, scrollToTop = false, animateReorder = false, appendOnly = false } = {}) {
     const grid = qs('#journalGrid');
-    const pagination = qs('#pagination');
+    const progressEl = qs('#journalProgress');
+    const loadMoreBtn = qs('#loadMoreBtn');
+    const sentinel = qs('#journalLoadSentinel');
     const status = qs('#journalStatus');
     const queryBar = qs('#activeQueryBar');
     const queryText = qs('#activeQueryText');
     if (!grid) return;
 
     const filtered = getFilteredAndSortedPosts();
-    const totalPages = Math.max(1, Math.ceil(filtered.length / POSTS_PER_PAGE));
-    if (state.page > totalPages) state.page = totalPages;
-
-    const start = (state.page - 1) * POSTS_PER_PAGE;
-    const pagePosts = filtered.slice(start, start + POSTS_PER_PAGE);
+    const visibleCount = Math.min(state.loaded, filtered.length);
+    const visiblePosts = filtered.slice(0, visibleCount);
+    const hasMore = visibleCount < filtered.length;
 
     if (queryBar && queryText) {
       if (state.query.trim()) {
@@ -536,14 +319,18 @@
     const existingIds = new Set(existingCards.map((el) => el.dataset.postId));
     const sameSet =
       animateReorder &&
-      existingCards.length === pagePosts.length &&
-      pagePosts.every((p) => existingIds.has(String(p.id)));
+      existingCards.length === visiblePosts.length &&
+      visiblePosts.every((p) => existingIds.has(String(p.id)));
 
-    if (sameSet) {
+    if (appendOnly && existingCards.length > 0 && visiblePosts.length > existingCards.length) {
+      const frag = document.createDocumentFragment();
+      visiblePosts.slice(existingCards.length).forEach((post) => frag.appendChild(createCardElement(post)));
+      grid.appendChild(frag);
+    } else if (sameSet) {
       const nodeById = new Map(existingCards.map((el) => [el.dataset.postId, el]));
-      const orderedNodes = pagePosts.map((p) => nodeById.get(String(p.id)));
+      const orderedNodes = visiblePosts.map((p) => nodeById.get(String(p.id)));
       runViewTransition(grid, () => reorderNodes(grid, orderedNodes));
-    } else if (pagePosts.length === 0) {
+    } else if (visiblePosts.length === 0) {
       grid.innerHTML = `
         <div class="empty-state">
           <h3>No matching articles</h3>
@@ -554,58 +341,45 @@
       qs('#emptyResetBtn')?.addEventListener('click', () => {
         state.filter = 'all';
         state.query = '';
-        state.page = 1;
+        state.loaded = BATCH_SIZE;
         syncFilterButtons();
         syncSearchInputs('');
         renderJournal({ announce: true });
       });
     } else {
       const frag = document.createDocumentFragment();
-      pagePosts.forEach((post) => frag.appendChild(createCardElement(post)));
+      visiblePosts.forEach((post) => frag.appendChild(createCardElement(post)));
       grid.replaceChildren(frag);
     }
 
-    if (pagination) {
-      if (totalPages <= 1) {
-        pagination.innerHTML = '';
-        pagination.hidden = true;
+    if (progressEl) {
+      if (filtered.length === 0) {
+        progressEl.textContent = '';
+      } else if (hasMore) {
+        progressEl.textContent = `Showing ${visibleCount} of ${filtered.length} articles`;
       } else {
-        pagination.hidden = false;
-        const buttons = [];
-        buttons.push(`
-          <button type="button" class="page-btn" data-page="${state.page - 1}"
-            aria-label="Previous page"${state.page === 1 ? ' disabled' : ''}>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m15 18-6-6 6-6"></path>
-            </svg>
-          </button>
-        `);
-        for (let p = 1; p <= totalPages; p++) {
-          buttons.push(`
-            <button type="button" class="page-btn" data-page="${p}"
-              aria-label="Page ${p}"${p === state.page ? ' aria-current="page"' : ''}>${p}</button>
-          `);
-        }
-        buttons.push(`
-          <button type="button" class="page-btn" data-page="${state.page + 1}"
-            aria-label="Next page"${state.page === totalPages ? ' disabled' : ''}>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m9 18 6-6-6-6"></path>
-            </svg>
-          </button>
-        `);
-        pagination.innerHTML = buttons.join('');
+        progressEl.textContent = filtered.length === 1
+          ? 'Showing 1 article'
+          : `All ${filtered.length} articles shown`;
+      }
+    }
 
-        qsa('.page-btn', pagination).forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const target = Number(btn.dataset.page);
-            if (!target || target === state.page || target < 1 || target > totalPages) return;
-            state.page = target;
-            renderJournal({ announce: true, scrollToTop: true });
+    if (loadMoreBtn) {
+      const supportsIO = 'IntersectionObserver' in window;
+      loadMoreBtn.hidden = !hasMore || supportsIO;
+    }
+
+    if (sentinel) {
+      sentinel.hidden = !hasMore;
+      if (infiniteObserver) {
+        infiniteObserver.unobserve(sentinel);
+        if (hasMore) {
+          requestAnimationFrame(() => {
+            if (state.loaded < getFilteredAndSortedPosts().length) {
+              infiniteObserver.observe(sentinel);
+            }
           });
-        });
+        }
       }
     }
 
@@ -614,13 +388,39 @@
       if (filtered.length === 0) {
         status.textContent = 'No articles match your current filter';
       } else {
-        const end = Math.min(start + pagePosts.length, filtered.length);
-        status.textContent = `Showing ${start + 1}–${end} of ${filtered.length} articles, sorted by ${sortLabel}`;
+        status.textContent = `Showing ${visibleCount} of ${filtered.length} articles, sorted by ${sortLabel}`;
       }
     }
 
     if (scrollToTop) {
       qs('#journal')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
+  function loadNextBatch() {
+    const filtered = getFilteredAndSortedPosts();
+    if (state.loaded >= filtered.length) return;
+    state.loaded = Math.min(filtered.length, state.loaded + BATCH_SIZE);
+    renderJournal({ announce: true, appendOnly: true });
+  }
+
+  function initInfiniteScroll() {
+    const sentinel = qs('#journalLoadSentinel');
+    const loadMoreBtn = qs('#loadMoreBtn');
+
+    loadMoreBtn?.addEventListener('click', loadNextBatch);
+
+    if (!sentinel || !('IntersectionObserver' in window)) return;
+    infiniteObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          loadNextBatch();
+        }
+      },
+      { rootMargin: '240px 0px', threshold: 0 }
+    );
+    if (!sentinel.hidden) {
+      infiniteObserver.observe(sentinel);
     }
   }
 
@@ -640,29 +440,14 @@
   }
 
   function initJournalControls() {
-    const totalStat = qs('#totalArticlesStat');
-    const navCount = qs('#navPostCount');
-    if (totalStat && posts.length) totalStat.textContent = String(posts.length);
-    if (navCount && posts.length) navCount.textContent = String(posts.length);
-
     qsa('.filter-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
         const filter = btn.dataset.filter;
         if (!filter || filter === state.filter) return;
         state.filter = filter;
-        state.page = 1;
+        state.loaded = BATCH_SIZE;
         syncFilterButtons();
         renderJournal({ announce: true });
-      });
-    });
-
-    qsa('[data-footer-filter]').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        state.filter = link.dataset.footerFilter || 'all';
-        state.page = 1;
-        syncFilterButtons();
-        renderJournal({ announce: true, scrollToTop: true });
       });
     });
 
@@ -672,6 +457,19 @@
       renderJournal({ announce: true, animateReorder: true });
     });
 
+    qs('#clearQueryBtn')?.addEventListener('click', () => {
+      state.query = '';
+      state.loaded = BATCH_SIZE;
+      syncSearchInputs('');
+      renderJournal({ announce: true });
+      qs('#searchToggleBtn')?.focus();
+    });
+
+    renderJournal();
+    initInfiniteScroll();
+  }
+
+  function bindSearchControls() {
     const bindSearch = (formId, inputId) => {
       const form = qs(formId);
       const input = qs(inputId);
@@ -679,7 +477,7 @@
 
       input.addEventListener('input', () => {
         state.query = input.value;
-        state.page = 1;
+        state.loaded = BATCH_SIZE;
         syncSearchInputs(input.value);
         renderJournal({ announce: true });
       });
@@ -687,31 +485,37 @@
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         state.query = input.value;
-        state.page = 1;
+        state.loaded = BATCH_SIZE;
         syncSearchInputs(input.value);
+        const panel = qs('#headerSearchPanel');
+        const toggle = qs('#searchToggleBtn');
+        if (panel) panel.hidden = true;
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
         renderJournal({ announce: true, scrollToTop: true });
       });
     };
 
     bindSearch('#journalSearchForm', '#journalSearchInput');
     bindSearch('#mobileSearchForm', '#mobileSearchInput');
+  }
 
-    qs('#clearQueryBtn')?.addEventListener('click', () => {
-      state.query = '';
-      state.page = 1;
-      syncSearchInputs('');
-      renderJournal({ announce: true });
-      qs('#journalSearchInput')?.focus();
+  function bindFooterFilters(root = document) {
+    qsa('[data-footer-filter]', root).forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        state.filter = link.dataset.footerFilter || 'all';
+        state.loaded = BATCH_SIZE;
+        syncFilterButtons();
+        renderJournal({ announce: true, scrollToTop: true });
+      });
     });
-
-    renderJournal();
   }
 
   /* ----------------------------------------------------------------------
-     4. Footer Newsletter Form & Year
+     4. Shared Placeholders (nav.html & footer.html) + Footer Form
      ---------------------------------------------------------------------- */
   function initFooter() {
-    const yearEl = qs('#footerYear');
+    const yearEl = qs('#year') || qs('#footerYear');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
     const form = qs('#newsletterForm');
@@ -736,13 +540,81 @@
     });
   }
 
+  async function loadSharedPartials() {
+    const navMount = qs('#navbar-placeholder');
+    const footerMount = qs('#footer-placeholder');
+
+    const loadNav = async () => {
+      if (!navMount) {
+        initHeader();
+        bindSearchControls();
+        return;
+      }
+      try {
+        const res = await fetch('./common-html-files/nav.html');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        navMount.innerHTML = await res.text();
+
+        qsa('a[href]', navMount).forEach((link) => {
+          const href = link.getAttribute('href');
+          if (href === '../index.html') link.setAttribute('href', '#top');
+          else if (href && href.startsWith('../index.html#')) link.setAttribute('href', href.replace('../index.html', ''));
+        });
+        qsa('.nav-link', navMount).forEach((link) => {
+          link.classList.toggle('is-active', link.dataset.nav === 'home');
+        });
+        qsa('[data-index-only]', navMount).forEach((el) => {
+          el.hidden = false;
+        });
+
+        initHeader();
+        bindSearchControls();
+      } catch (err) {
+        console.error('Error loading navbar partial:', err);
+      }
+    };
+
+    const loadFooter = async () => {
+      if (!footerMount) {
+        bindFooterFilters();
+        initFooter();
+        return;
+      }
+      try {
+        const res = await fetch('./common-html-files/footer.html');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        footerMount.innerHTML = await res.text();
+
+        qsa('img[src^="../Images/"]', footerMount).forEach((img) => {
+          img.setAttribute('src', img.getAttribute('src').replace('../Images/', './Images/'));
+        });
+        qsa('a[href]', footerMount).forEach((link) => {
+          const href = link.getAttribute('href');
+          if (href === '../index.html') link.setAttribute('href', './index.html');
+          else if (href && href.startsWith('../index.html#')) link.setAttribute('href', href.replace('../index.html', ''));
+          else if (href === '../LICENSES.md') link.setAttribute('href', './LICENSES.md');
+          else if (href && href.startsWith('./') && href.endsWith('.html') && !href.startsWith('./blog/')) {
+            link.setAttribute('href', `./blog/${href.slice(2)}`);
+          }
+        });
+
+        bindFooterFilters(footerMount);
+        initFooter();
+      } catch (err) {
+        console.error('Error loading footer partial:', err);
+      }
+    };
+
+    await Promise.all([loadNav(), loadFooter()]);
+  }
+
   /* Boot */
   function boot() {
     initLightfallBackdrop();
-    initHeader();
-    initHeroCarousel();
+    initHeroStats();
+    initHeroScrollFallback();
     initJournalControls();
-    initFooter();
+    loadSharedPartials();
   }
 
   if (document.readyState === 'loading') {

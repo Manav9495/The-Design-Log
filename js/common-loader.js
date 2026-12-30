@@ -860,8 +860,54 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await res.text();
             navPlaceholder.innerHTML = data;
 
-            /* Navbar scrolled state is now handled by design-log.js (via #siteHeader/.is-scrolled).
-               Common-loader handler removed to avoid conflict with design-log styles. */
+            // Shared index.html header behavior (scrolled frosted pill + mobile drawer)
+            const header = document.getElementById('siteHeader');
+            const toggle = document.getElementById('mobileMenuToggle');
+            const drawer = document.getElementById('mobileDrawer');
+
+            if (header) {
+                const syncHeader = () => {
+                    header.classList.toggle('is-scrolled', window.scrollY > 90);
+                };
+                window.addEventListener('scroll', syncHeader, { passive: true });
+                syncHeader();
+            }
+
+            if (toggle && drawer) {
+                const closeDrawer = () => {
+                    drawer.hidden = true;
+                    toggle.setAttribute('aria-expanded', 'false');
+                    toggle.setAttribute('aria-label', 'Open menu');
+                };
+
+                toggle.addEventListener('click', () => {
+                    const isOpen = !drawer.hidden;
+                    if (isOpen) {
+                        closeDrawer();
+                    } else {
+                        drawer.hidden = false;
+                        toggle.setAttribute('aria-expanded', 'true');
+                        toggle.setAttribute('aria-label', 'Close menu');
+                    }
+                });
+
+                drawer.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', closeDrawer);
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!drawer.hidden && header && !header.contains(e.target)) {
+                        closeDrawer();
+                    }
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && !drawer.hidden) {
+                        closeDrawer();
+                        toggle.focus();
+                    }
+                });
+            }
 
             // Mega Menu Integration
             const initMegaMenu = () => {
@@ -1069,18 +1115,94 @@ document.addEventListener('click', function (e) {
     }
 });
 
-// Load Footer
+// Populate "More from The Design Log" 3-card grid matching index.html
+window.initMoreBlogs = function () {
+    const grid = document.getElementById('moreBlogsGrid');
+    if (!grid) return;
+    if (typeof blogPosts === 'undefined' || !Array.isArray(blogPosts)) {
+        if (!window._moreBlogsRetryBound) {
+            window._moreBlogsRetryBound = true;
+            window.addEventListener('load', () => window.initMoreBlogs(), { once: true });
+        }
+        return;
+    }
+
+    const currentFile = window.location.pathname.split('/').pop().replace(/\.html$/i, '');
+    const others = blogPosts
+        .filter((p) => {
+            const linkFile = String(p.linkReadMore || '').split('/').pop().replace(/\.html$/i, '');
+            return linkFile && linkFile !== currentFile;
+        })
+        .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0) || b.id - a.id)
+        .slice(0, 3);
+
+    if (!others.length) return;
+
+    const esc = (s) => String(s ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+
+    const titleCase = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : 'Article';
+
+    grid.innerHTML = others.map((post) => {
+        const cat = Array.isArray(post.category) ? post.category[0] : post.category;
+        const rawHref = String(post.linkReadMore || '');
+        const href = rawHref.includes('/blog/') ? `../${rawHref.slice(rawHref.indexOf('blog/'))}` : rawHref;
+        const resolvedHref = href.startsWith('../blog/') ? href : `./${rawHref.split('/').pop()}`;
+        return `
+            <a class="article-link" href="${esc(resolvedHref)}">
+                <article class="article-card">
+                    <img class="card-media-img" src="${esc(post.image)}" width="600" height="400"
+                        alt="${esc(post.title)}" loading="lazy" decoding="async" />
+                    <span class="card-category-pill">${esc(titleCase(cat))}</span>
+                    <div class="card-meta">${esc(post.date)} &bull; ${esc(post.readTime)}</div>
+                    <h3 class="card-title">${esc(post.title)}</h3>
+                    <p class="card-excerpt">${esc(post.excerpt)}</p>
+                    <footer class="card-author">
+                        <img src="${esc(post.author?.avatar || '../Images/logo/111.jpg')}" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                        <span>${esc(post.author?.name || 'Manav Tyagi')}</span>
+                    </footer>
+                </article>
+            </a>
+        `;
+    }).join('');
+};
+
+// Load Footer (matches index.html rounded dark footer + honest newsletter notice)
 fetch("../common-html-files/footer.html")
     .then(res => res.text())
     .then(data => {
-        document.getElementById("footer-placeholder").innerHTML = data;
+        const placeholder = document.getElementById("footer-placeholder");
+        if (!placeholder) return;
+        placeholder.innerHTML = data;
 
-        // Set current year
         const yearElement = document.getElementById("year");
         if (yearElement) {
             yearElement.textContent = new Date().getFullYear();
         }
-        // Re-run reveal animations to pick up any footer reveal elements
+
+        const form = document.getElementById("newsletterForm");
+        const input = document.getElementById("newsletterEmail");
+        const feedback = document.getElementById("newsletterFeedback");
+        if (form && input && feedback) {
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const email = input.value.trim();
+                feedback.hidden = false;
+                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    feedback.textContent = "Enter a valid email address";
+                    input.focus();
+                    return;
+                }
+                feedback.textContent =
+                    "Newsletter signup is not connected to a mailing service yet. Write to contact@manavportfolio.in to stay updated.";
+                form.reset();
+            });
+        }
+
         if (window.initRevealAnimations) window.initRevealAnimations();
     });
 
@@ -1297,4 +1419,36 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 })();
+
+/* Scroll-driven hero fade fallback for browsers without native animation-timeline */
+(() => {
+    'use strict';
+    const HERO_SCROLL_DISTANCE = 420;
+
+    function initBlogHeroScrollFallback() {
+        const hero = document.getElementById('heroStage');
+        if (!hero) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (typeof CSS !== 'undefined' && CSS.supports && CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)')) return;
+
+        let rafId = 0;
+        const update = () => {
+            rafId = 0;
+            const progress = Math.min(1, Math.max(0, window.scrollY / HERO_SCROLL_DISTANCE));
+            hero.style.setProperty('--hero-p', progress.toFixed(4));
+        };
+
+        window.addEventListener('scroll', () => {
+            if (!rafId) rafId = requestAnimationFrame(update);
+        }, { passive: true });
+        update();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initBlogHeroScrollFallback);
+    } else {
+        initBlogHeroScrollFallback();
+    }
+})();
+
 
