@@ -762,11 +762,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 200);
         } catch (err) {
             console.error(`Error loading component ${id} from ${path}:`, err);
-            if (id === 'preloader-placeholder') {
-                isPreloaderInjected = true;
-                // If preloader fails, still reveal the page
-                document.body.classList.add('page-ready');
-            }
         }
     }
 
