@@ -11,6 +11,6 @@ Directory-level summary of third-party licenses in **The Design Log**. Full upst
 
 ## Needs manual ownership / license review (`LICENSE-REVIEW-REQUIRED`)
 
-- `Images/editorial/hero-flagship.jpg`, `hero-design-log.webp`, `hero-design-log-fg.webp`, `footer-spire.webp` — AI-generated editorial artwork (foreground cutout derived with macOS Vision) produced in this workspace for **The Design Log**. Confirm commercial/redistribution terms under the generating service's Terms of Service before redistributing outside this site.
+- `Images/editorial/hero-flagship.jpg`, `hero-design-log.webp`, `hero-design-log-fg.webp`, `footer-grid.webp` — AI-generated editorial artwork (foreground cutout derived with macOS Vision) produced in this workspace for **The Design Log**. Confirm commercial/redistribution terms under the generating service's Terms of Service before redistributing outside this site.
 - Legacy `Images/blog-banner-img/blogs-banner/blog-*.png` — Verify individual creation/tool provenance prior to external redistribution or commercial licensing.
 - `Animate.css` (on legacy `blog/*.html` pages) — Review Hippocratic License 2.1 compatibility if used commercially or redistributed.

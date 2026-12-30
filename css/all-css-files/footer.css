@@ -1,7 +1,7 @@
 /* MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. */
 /* ==========================================================================
    SHARED FULL-BLEED BACKGROUND REVEAL FOOTER (index.html + blog/*.html)
-   Sticky curtain reveal · 4-column nav · stippled ivory spire · oversized wordmark
+   Sticky curtain reveal · 4-column nav · red stippled grid · oversized wordmark
    ========================================================================== */
 
 /* Page curtain layers slide up cleanly to reveal the sticky footer behind */
@@ -63,23 +63,23 @@ main#top {
   isolation: isolate;
 }
 
-/* Full-bleed stippled ivory/coral particle spire rising from the bottom center */
-.site-footer .footer-spire-art {
+/* Full-bleed red Swiss stippled design-grid motif rising from the bottom center */
+.site-footer .footer-grid-art {
   position: absolute;
   inset-inline: 0;
   inset-block-end: 0;
   z-index: 0;
   inline-size: 100%;
-  block-size: 92%;
+  block-size: 94%;
   object-fit: cover;
   object-position: center bottom;
   opacity: 0.9;
   mix-blend-mode: screen;
-  filter: brightness(0.9) saturate(0.92);
+  filter: brightness(0.9) saturate(0.98);
   pointer-events: none;
   user-select: none;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.65) 26%, #000 58%);
-  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.65) 26%, #000 58%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.72) 24%, #000 54%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.72) 24%, #000 54%);
 }
 
 /* Inner content constrained to align with navbar & journal grid */
@@ -210,7 +210,7 @@ main#top {
   color: var(--ft-accent-strong);
 }
 
-/* Quiet copyright / credit row flanking the spire */
+/* Quiet copyright / credit row flanking the red grid motif */
 .site-footer .footer-meta-row {
   display: flex;
   flex-wrap: wrap;
@@ -250,6 +250,7 @@ main#top {
   display: flex;
   justify-content: center;
   align-items: flex-end;
+  background: linear-gradient(180deg, transparent 0%, rgba(8, 8, 10, 0.18) 64%, rgba(8, 8, 10, 0.56) 100%);
   pointer-events: none;
   user-select: none;
 }
@@ -263,7 +264,7 @@ main#top {
   color: #f5f1e8;
   white-space: nowrap;
   transform: translateY(6%);
-  text-shadow: 0 4px 28px rgba(5, 5, 5, 0.48);
+  text-shadow: 0 6px 32px rgba(5, 5, 5, 0.68);
 }
 
 .site-footer a:focus-visible {
@@ -340,7 +341,7 @@ main#top {
     gap: 8px;
   }
 
-  .site-footer .footer-spire-art {
+  .site-footer .footer-grid-art {
     block-size: 74%;
   }
 

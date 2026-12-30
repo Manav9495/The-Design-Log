@@ -49,6 +49,7 @@
   <link rel="stylesheet" href="./css/all-css-files/lightfall.css" />
   <link rel="stylesheet" href="./css/all-css-files/design-log.css" />
   <link rel="stylesheet" href="./css/all-css-files/footer.css" />
+  <link rel="stylesheet" href="./css/all-css-files/preloader.css" />
 
   <script type="application/ld+json" id="tdl-static-schema">
   {
@@ -92,6 +93,7 @@
 </head>
 
 <body>
+  <div id="preloader-placeholder"></div>
   <a class="skip-link" href="#journal">Skip to articles</a>
 
   <!-- WebGL2 Lightfall backdrop (disabled on mobile < 992px; radial fallback in lightfall.css) -->
@@ -246,6 +248,7 @@
   <div id="footer-placeholder"></div>
 
   <!-- Shared engines & canonical blogPosts data -->
+  <script src="./js/preloader.js" defer></script>
   <script src="./js/lightfall.js" defer></script>
   <script src="./js/blog.js" defer></script>
   <script src="./js/design-log.js" defer></script>

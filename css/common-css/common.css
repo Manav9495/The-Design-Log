@@ -88,8 +88,6 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
-    visibility: hidden;
-    /* Hide body until preloader is injected */
 }
 
 /* Reveal body once preloader is in place — added by JS */

@@ -1,439 +1,276 @@
 /* MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. */
-/* =========================================
-   PRELOADER — Horizontal Accordion Opening
-   ========================================= */
+/* ==========================================================================
+   SHARED EDITORIAL PRELOADER — index.html + all 25 blog/*.html pages
+   Palette: #050505 / #200608 / #ff5757 / #f5f1e8 / #b5b0a6
+   Sequence: The Design Log → Powered & designed by manavportfolio → dual slide open
+   ========================================================================== */
 
-/* --- 1. Container --- */
-#preloader {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    z-index: 9999;
-    overflow: hidden;
-    pointer-events: all;
-    visibility: visible;
-    /* Always visible even when body is hidden */
+.tdl-preloader {
+  --pl-bg: #050505;
+  --pl-wine: #200608;
+  --pl-ivory: #f5f1e8;
+  --pl-muted: #b5b0a6;
+  --pl-accent: #ff5757;
+  --pl-accent-soft: #ff8a8a;
+  --pl-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --pl-ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  pointer-events: auto;
+  visibility: visible;
 }
 
-/* --- 2. Accordion Panels (Horizontal) --- */
-.accordion-panels {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: row;
-    z-index: 1;
+.tdl-preloader.is-done {
+  display: none;
+  pointer-events: none;
 }
 
-.accordion-panel {
-    flex: 1;
-    position: relative;
-    overflow: hidden;
-    will-change: transform;
-    transition: transform 1.2s cubic-bezier(0.76, 0, 0.24, 1);
+/* Split obsidian curtains with restrained wine/coral ambient wash */
+.tdl-pl-curtain {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 50.5%;
+  z-index: 0;
+  background-color: var(--pl-bg);
+  will-change: transform;
+  transition: transform 0.72s var(--pl-ease-curtain);
 }
 
-.panel-1 {
-    background: #060606;
+.tdl-pl-curtain--left {
+  inset-inline-start: 0;
+  background-image:
+    radial-gradient(640px 480px at 100% 50%, rgba(255, 87, 87, 0.1), transparent 72%),
+    radial-gradient(520px 520px at 20% 80%, rgba(32, 6, 8, 0.78), transparent 70%);
 }
 
-.panel-2 {
-    background: #090909;
+.tdl-pl-curtain--right {
+  inset-inline-end: 0;
+  background-image:
+    radial-gradient(640px 480px at 0% 50%, rgba(255, 87, 87, 0.1), transparent 72%),
+    radial-gradient(520px 520px at 80% 20%, rgba(32, 6, 8, 0.78), transparent 70%);
 }
 
-.panel-3 {
-    background: #070707;
+/* Subtle vertical center hairline seam */
+.tdl-pl-seam {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 87, 87, 0.18) 30%,
+    rgba(245, 241, 232, 0.18) 50%,
+    rgba(255, 87, 87, 0.18) 70%,
+    transparent 100%
+  );
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: center;
+  opacity: 0;
+  transition: transform 0.45s var(--pl-ease-out),
+    opacity 0.28s var(--pl-ease-out);
 }
 
-.panel-4 {
-    background: #0a0a0a;
+.tdl-preloader.is-entered .tdl-pl-seam {
+  transform: translateX(-50%) scaleY(1);
+  opacity: 0.7;
 }
 
-.panel-5 {
-    background: #080808;
+/* Centered two-line editorial reveal stack */
+.tdl-pl-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-inline: clamp(20px, 5vw, 48px);
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
 }
 
-.panel-6 {
-    background: #080808;
+.tdl-pl-track {
+  overflow: clip;
+  padding-block: 4px;
 }
 
-.panel-7 {
-    background: #0a0a0a;
+.tdl-pl-item {
+  transform: translate3d(0, 115%, 0);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: transform 0.56s var(--pl-ease-out),
+    opacity 0.42s var(--pl-ease-out);
 }
 
-.panel-8 {
-    background: #070707;
+/* Beat 1: The Design Log enters */
+.tdl-preloader.is-step-1 .tdl-pl-brand {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
 }
 
-.panel-9 {
-    background: #090909;
+.tdl-pl-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.4vw, 16px);
+  color: var(--pl-ivory);
 }
 
-.panel-10 {
-    background: #060606;
+.tdl-pl-mark {
+  inline-size: clamp(28px, 3.2vw, 42px);
+  block-size: auto;
+  color: var(--pl-accent);
+  flex-shrink: 0;
+  display: block;
 }
 
-/* Subtle grain texture */
-.panel-grain {
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-    background-size: 128px 128px;
-    pointer-events: none;
-    opacity: 0.5;
+.tdl-pl-title {
+  font-family: "Outfit", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 4.2vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--pl-ivory);
+  white-space: nowrap;
 }
 
-/* Accent edge lines between panels (vertical dividers) */
-.panel-edge {
-    position: absolute;
-    top: 0;
-    width: 1px;
-    height: 100%;
+/* Center hairline divider draws between both lines */
+.tdl-pl-rule {
+  inline-size: min(320px, 68vw);
+  block-size: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 241, 232, 0.24) 24%,
+    rgba(255, 87, 87, 0.56) 50%,
+    rgba(245, 241, 232, 0.24) 76%,
+    transparent 100%
+  );
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition: transform 0.44s var(--pl-ease-out),
+    opacity 0.3s var(--pl-ease-out);
 }
 
-.panel-edge.right {
-    right: 0;
-    background: linear-gradient(180deg,
-            transparent 0%,
-            rgba(255, 87, 87, 0.3) 20%,
-            rgba(255, 87, 87, 0.6) 50%,
-            rgba(255, 87, 87, 0.3) 80%,
-            transparent 100%);
-    box-shadow: 0 0 12px rgba(255, 87, 87, 0.15);
+.tdl-preloader.is-step-2 .tdl-pl-rule {
+  transform: scaleX(1);
+  opacity: 1;
 }
 
-.panel-edge.left {
-    left: 0;
-    background: linear-gradient(180deg,
-            transparent 0%,
-            rgba(255, 87, 87, 0.3) 20%,
-            rgba(255, 87, 87, 0.6) 50%,
-            rgba(255, 87, 87, 0.3) 80%,
-            transparent 100%);
-    box-shadow: 0 0 12px rgba(255, 87, 87, 0.15);
+/* Beat 2: Powered & designed by manavportfolio enters */
+.tdl-preloader.is-step-2 .tdl-pl-credit {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
 }
 
-/* Edge shimmer animation (vertical) */
-.panel-edge::after {
-    content: '';
-    position: absolute;
-    left: -1px;
-    top: -100%;
-    width: 3px;
-    height: 40%;
-    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-    animation: edgeShimmer 3.5s ease-in-out infinite;
+.tdl-pl-credit {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  font-size: clamp(0.72rem, 1vw, 0.86rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
 }
 
-@keyframes edgeShimmer {
-    0% {
-        top: -40%;
-    }
-
-    100% {
-        top: 140%;
-    }
+.tdl-pl-credit-label {
+  color: var(--pl-muted);
+  text-transform: uppercase;
 }
 
-/* --- 3. Horizontal Accordion Open (10 panels, staggered from edges to center) --- */
-#preloader.accordion-open .panel-1 {
-    transform: translateX(-120%);
-    transition-delay: 0s;
+.tdl-pl-credit-brand {
+  color: var(--pl-accent-soft);
+  text-transform: lowercase;
 }
 
-#preloader.accordion-open .panel-2 {
-    transform: translateX(-120%);
-    transition-delay: 0.04s;
+/* Beat 3: Both lockups slide in opposite directions as curtains split open */
+.tdl-preloader.is-opening .tdl-pl-seam {
+  opacity: 0;
+  transition: opacity 0.2s var(--pl-ease-out);
 }
 
-#preloader.accordion-open .panel-3 {
-    transform: translateX(-120%);
-    transition-delay: 0.08s;
+.tdl-preloader.is-opening .tdl-pl-rule {
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 0.32s var(--pl-ease-curtain),
+    opacity 0.24s var(--pl-ease-out);
 }
 
-#preloader.accordion-open .panel-4 {
-    transform: translateX(-120%);
-    transition-delay: 0.12s;
+.tdl-preloader.is-opening .tdl-pl-brand {
+  transform: translate3d(-115%, 0, 0);
+  opacity: 0;
+  transition: transform 0.56s var(--pl-ease-curtain),
+    opacity 0.42s var(--pl-ease-out);
 }
 
-#preloader.accordion-open .panel-5 {
-    transform: scaleX(0);
-    transition-delay: 0.16s;
+.tdl-preloader.is-opening .tdl-pl-credit {
+  transform: translate3d(115%, 0, 0);
+  opacity: 0;
+  transition: transform 0.56s var(--pl-ease-curtain),
+    opacity 0.42s var(--pl-ease-out);
 }
 
-#preloader.accordion-open .panel-6 {
-    transform: scaleX(0);
-    transition-delay: 0.16s;
+.tdl-preloader.is-opening .tdl-pl-curtain--left {
+  transform: translate3d(-100%, 0, 0);
+  transition-delay: 0.14s;
 }
 
-#preloader.accordion-open .panel-7 {
-    transform: translateX(120%);
-    transition-delay: 0.12s;
+.tdl-preloader.is-opening .tdl-pl-curtain--right {
+  transform: translate3d(100%, 0, 0);
+  transition-delay: 0.14s;
 }
 
-#preloader.accordion-open .panel-8 {
-    transform: translateX(120%);
-    transition-delay: 0.08s;
+/* Keep visually-hidden utility available even before design-log.css/footer.css */
+.tdl-preloader .visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-#preloader.accordion-open .panel-9 {
-    transform: translateX(120%);
-    transition-delay: 0.04s;
-}
-
-#preloader.accordion-open .panel-10 {
-    transform: translateX(120%);
-    transition-delay: 0s;
-}
-
-/* Core fades out before panels split */
-#preloader.accordion-open .preloader-core {
-    opacity: 0;
-    transform: scale(0.9);
-    transition: all 0.4s cubic-bezier(0.55, 0, 1, 0.45);
-}
-
-/* Orbs fade */
-#preloader.accordion-open .preloader-backdrop {
-    opacity: 0;
-    transition: opacity 0.5s ease;
-}
-
-/* --- 4. Ambient Background --- */
-.preloader-backdrop {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-}
-
-.orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(120px);
-    opacity: 0.2;
-}
-
-.orb.one {
-    width: 50vw;
-    height: 50vw;
-    background: radial-gradient(circle, #ff5757 0%, transparent 70%);
-    top: -20%;
-    left: -20%;
-    animation: orbDrift 8s infinite alternate ease-in-out;
-}
-
-.orb.two {
-    width: 40vw;
-    height: 40vw;
-    background: radial-gradient(circle, #4facfe 0%, transparent 70%);
-    bottom: -15%;
-    right: -15%;
-    animation: orbDrift 10s infinite alternate-reverse ease-in-out;
-}
-
-@keyframes orbDrift {
-    0% {
-        transform: translateY(0) scale(1);
-    }
-
-    100% {
-        transform: translateY(40px) scale(1.08);
-    }
-}
-
-/* --- 5. Central Preloader Content --- */
-.preloader-core {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-    transition: all 0.5s ease;
-}
-
-/* Logo */
-.preloader-logo-wrap {
-    position: relative;
-    width: 90px;
-    height: 90px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.preloader-logo {
-    width: 50px;
-    height: auto;
-    filter: drop-shadow(0 0 20px rgba(255, 87, 87, 0.5));
-    animation: logoPulse 2.5s ease-in-out infinite;
-}
-
-.logo-ring {
-    position: absolute;
-    inset: -5px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 87, 87, 0.25);
-    animation: ringExpand 2.5s ease-in-out infinite;
-}
-
-.logo-ring::after {
-    content: '';
-    position: absolute;
-    inset: -8px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    animation: ringExpand 2.5s ease-in-out infinite 0.3s;
-}
-
-@keyframes logoPulse {
-
-    0%,
-    100% {
-        filter: drop-shadow(0 0 20px rgba(255, 87, 87, 0.5));
-    }
-
-    50% {
-        filter: drop-shadow(0 0 35px rgba(255, 87, 87, 0.8));
-    }
-}
-
-@keyframes ringExpand {
-
-    0%,
-    100% {
-        transform: scale(1);
-        opacity: 0.5;
-    }
-
-    50% {
-        transform: scale(1.1);
-        opacity: 1;
-    }
-}
-
-/* Counter */
-.counter-wrapper {
-    text-align: center;
-}
-
-.counter-display {
-    font-family: 'Inter', system-ui, sans-serif;
-    font-weight: 900;
-    font-size: 5.5rem;
-    line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.7);
-    display: inline-flex;
-    align-items: flex-start;
-}
-
-#load-percentage {
-    background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.4) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 0;
-}
-
-.percent {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: #ff5757;
-    margin-top: 12px;
-    margin-left: 4px;
-    -webkit-text-stroke: 0;
-}
-
-/* Progress Bar */
-.progress-track {
-    width: 180px;
-    height: 2px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 2px;
-    overflow: hidden;
-    position: relative;
-}
-
-.progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #ff5757, #ff8a8a);
-    border-radius: 2px;
-    position: relative;
-    box-shadow: 0 0 12px rgba(255, 87, 87, 0.6);
-    transition: width 0.1s linear;
-}
-
-.progress-fill::after {
-    content: '';
-    position: absolute;
-    right: 0;
-    top: -2px;
-    width: 6px;
-    height: 6px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: 0 0 8px #fff, 0 0 16px rgba(255, 87, 87, 0.5);
-}
-
-/* Terminal Status */
-.terminal-status {
-    font-family: 'Courier New', monospace;
-    font-size: 0.7rem;
-    color: rgba(255, 255, 255, 0.25);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-/* --- 6. Glitch Effect (Applied via JS) --- */
-.glitch-anim {
-    animation: glitch 0.15s cubic-bezier(.25, .46, .45, .94) both infinite;
-}
-
-@keyframes glitch {
-    0% {
-        transform: translate(0);
-    }
-
-    20% {
-        transform: translate(-2px, 2px);
-    }
-
-    40% {
-        transform: translate(-2px, -2px);
-    }
-
-    60% {
-        transform: translate(2px, 2px);
-    }
-
-    80% {
-        transform: translate(2px, -2px);
-    }
-
-    100% {
-        transform: translate(0);
-    }
-}
-
-/* --- 7. Reduced Motion --- */
+/* Reduced motion: skip sequence entirely and show content immediately */
 @media (prefers-reduced-motion: reduce) {
+  .tdl-preloader {
+    display: none !important;
+  }
+}
 
-    .accordion-panel,
-    .preloader-core {
-        transition-duration: 0.3s !important;
-    }
+/* Rule Book Breakpoints (767.98 / 575.98) */
+@media (max-width: 767.98px) {
+  .tdl-pl-stage {
+    gap: 12px;
+  }
 
-    .panel-edge::after,
-    .orb,
-    .preloader-logo,
-    .logo-ring {
-        animation: none !important;
-    }
+  .tdl-pl-title {
+    font-size: clamp(1.5rem, 6.8vw, 2.2rem);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .tdl-pl-brand {
+    gap: 8px;
+  }
+
+  .tdl-pl-mark {
+    inline-size: 26px;
+  }
+
+  .tdl-pl-credit {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.72rem;
+  }
 }

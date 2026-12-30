@@ -9,12 +9,7 @@
  * Dynamically loads shared components into placeholders
  */
 
-let isWindowLoaded = false;
-let isPreloaderInjected = false;
-let preloaderStartTime = Date.now();
-const MIN_DISPLAY_TIME = 1500; // Force at least 1.5 seconds of preloader
-
-// Define initPreloader first so it's available for the components array
+/* Preloader handled by js/preloader.js (shared across index.html + blog/*.html) */
 // Initialize Enhanced Road Infographic Journey
 function initExperience() {
     const phases = document.querySelectorAll('.bio-phase');
@@ -376,81 +371,7 @@ function initTestimonials() {
     updateDisplay();
 }
 
-function initPreloader() {
-    const progressBar = document.getElementById('progress-bar');
-    const preloader = document.getElementById('preloader');
-    const displayCounter = document.getElementById('load-percentage');
-    const terminalText = document.getElementById('terminal-text');
-
-    const terminalLogs = [
-        "LOADING_ASSETS...",
-        "CONNECTING_SERVER...",
-        "DECRYPTING_DATA...",
-        "OPTIMIZING_GFX...",
-        "INIT_CORE_SYSTEM...",
-        "ESTABLISHING_UPLINK..."
-    ];
-
-    if (progressBar) {
-        let progress = 0;
-
-        const simulationInterval = setInterval(function () {
-            if (progress < 99) {
-                const increment = (progress > 80) ? 0.2 : (progress > 50 ? 0.5 : 1.5);
-                progress += increment;
-                if (progress > 99) progress = 99;
-
-                progressBar.style.width = progress + '%';
-
-                if (displayCounter) displayCounter.textContent = Math.floor(progress).toString().padStart(2, '0');
-
-                if (Math.random() > 0.85 && terminalText) {
-                    terminalText.innerText = "> " + terminalLogs[Math.floor(Math.random() * terminalLogs.length)];
-                }
-
-                if (Math.random() > 0.95 && displayCounter) {
-                    displayCounter.classList.add('glitch-anim');
-                    setTimeout(() => displayCounter.classList.remove('glitch-anim'), 100);
-                }
-            } else {
-                clearInterval(simulationInterval);
-            }
-        }, 30);
-
-        window.preloaderInterval = simulationInterval;
-    }
-
-    isPreloaderInjected = true;
-    if (isWindowLoaded) {
-        finalizePreloader();
-    }
-}
-
-/**
- * Handles the completion and fade-out of the preloader
- */
-function finalizePreloader() {
-    const preloader = document.getElementById('preloader');
-    const progressBar = document.getElementById('progress-bar');
-    const displayCounter = document.getElementById('load-percentage');
-    const terminalText = document.getElementById('terminal-text');
-
-    if (preloader) {
-        if (window.preloaderInterval) clearInterval(window.preloaderInterval);
-
-        if (progressBar) progressBar.style.width = '100%';
-        if (displayCounter) displayCounter.textContent = '100';
-        if (terminalText) terminalText.innerText = '> SYSTEM_READY';
-
-        // Accordion open: core fades, then panels split
-        setTimeout(() => {
-            preloader.classList.add('accordion-open');
-            setTimeout(() => {
-                preloader.style.display = 'none';
-            }, 1400); // 1.2s panel animation + buffer
-        }, 400);
-    }
-}
+/* Legacy initPreloader/finalizePreloader moved to js/preloader.js */
 
 function initProjectCards() {
 
@@ -1050,19 +971,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // ── PRIORITY LOADING ORDER ──────────────────────────────────────────
-    // 1. Preloader first  →  2. Navbar second  →  3. Everything else
+    // Load navbar & related articles immediately (preloader is owned by js/preloader.js)
     (async function () {
-        // STEP 1: Load preloader (blocks everything until visible)
-        await loadComponent('preloader-placeholder', '../common-html-files/preloader.html', initPreloader);
-
-        // NOW reveal the page body — preloader is in place covering everything
         document.body.classList.add('page-ready');
 
-        // STEP 2: Load navbar (appears right after preloader is injected)
         await loadNavbar();
 
-        // STEP 3: Load all remaining sections in parallel (non-blocking)
         const remainingComponents = [
             ['blogs-co-placeholder', '../common-html-files/blogs.c.html', () => { if (window.initMoreBlogs) window.initMoreBlogs(); }]
         ];
@@ -1075,16 +989,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initCertificationsShowcase();
 });
 
-// Finalize preloader on window load
-window.addEventListener('load', function () {
-    isWindowLoaded = true;
-    if (isPreloaderInjected) {
-        const elapsedTime = Date.now() - preloaderStartTime;
-        const remainingTime = Math.max(0, MIN_DISPLAY_TIME - elapsedTime);
-        setTimeout(finalizePreloader, remainingTime);
-    }
-});
-
 // Global fallback for forced visibility
 setTimeout(() => {
     document.querySelectorAll('.project-card').forEach(card => {
@@ -1092,17 +996,6 @@ setTimeout(() => {
         card.style.visibility = 'visible';
     });
 }, 3000);
-
-// Safety timeout: Ensure the preloader disappears after 10 seconds regardless of load state
-setTimeout(() => {
-    const preloader = document.getElementById('preloader');
-    if (preloader && preloader.style.display !== 'none' && !preloader.classList.contains('fade-out')) {
-        console.warn('Preloader safety timeout triggered');
-        finalizePreloader();
-    }
-    // Also ensure body is always visible after safety timeout
-    document.body.classList.add('page-ready');
-}, 10000);
 
 // Delegate accordion click events (since content is dynamic)
 document.addEventListener('click', function (e) {
