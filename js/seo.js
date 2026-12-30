@@ -224,24 +224,9 @@
       { name: "Home", url: SITE.url + "/" },
     ];
 
-    if (pageType === "casestudy") {
-      crumbs.push({ name: "Projects", url: SITE.url + "/project.html" });
-      // Try to extract case study title from <h1> or <title>
-      const h1 = document.querySelector("h1");
-      const caseTitle = h1
-        ? h1.textContent.trim().substring(0, 60)
-        : document.title.replace(/ \| .*$/, "").trim();
-      crumbs.push({ name: caseTitle, url: SITE.url + path });
-    } else if (pageType === "projects") {
-      crumbs.push({ name: "Projects", url: SITE.url + "/project.html" });
-    } else if (pageType === "about") {
-      crumbs.push({ name: "About", url: SITE.url + "/about.html" });
-    } else if (pageType === "blog") {
+    // Site is now blog-only; other page types removed
+    if (pageType === "blog") {
       crumbs.push({ name: "Journal", url: SITE.blogUrl + "/#journal" });
-    } else if (pageType === "certifications") {
-      crumbs.push({ name: "Certifications", url: SITE.url + "/main-certifications.html" });
-    } else if (pageType === "speciality") {
-      crumbs.push({ name: "Speciality", url: SITE.url + "/speciality.html" });
     }
 
     if (crumbs.length <= 1) return; // Don't inject for homepage
@@ -277,20 +262,6 @@
   /* ============================================================
    * 10. CREATIVE WORK (PORTFOLIO) SCHEMA — For projects page
    * ============================================================ */
-  function injectCreativeWorkSchema() {
-    injectSchema({
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "@id": SITE.url + "/project.html#collection",
-      url: SITE.url + "/project.html",
-      name: "Portfolio Projects — Manav Tyagi",
-      description:
-        "A curated collection of UI/UX design, web development, and branding projects by Manav Tyagi.",
-      creator: { "@id": SITE.url + "/#person" },
-      inLanguage: "en-IN",
-    });
-  }
-
   /* ============================================================
    * 11. EXTRA SEO-BOOSTING TAGS
    * ============================================================ */
@@ -351,6 +322,7 @@
 
   // Run as early as possible — no need to wait for DOMContentLoaded
   // for meta/script injection, but we need <head> to exist.
+  // Note: project-type pages have been removed; creative work schema not injected.
   if (document.head) {
     init();
   } else {

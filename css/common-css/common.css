@@ -7,15 +7,15 @@
 /* =========================================
    1. EXTERNAL COMPONENT IMPORTS
    ========================================= */
-@import url("/blogs/css/all-css-files/root.css");
-@import url("/blogs/css/all-css-files/nav.css");
-@import url("/blogs/css/all-css-files/footer.css");
-@import url("/blogs/css/all-css-files/blogs-common.css");
-@import url("/blogs/css/all-css-files/preloader.css");
+@import url("../all-css-files/root.css");
+@import url("../all-css-files/nav.css");
+@import url("../all-css-files/footer.css");
+@import url("../all-css-files/blogs-common.css");
+@import url("../all-css-files/preloader.css");
 /* =========================================
    responsive-global IMPORTS
    ========================================= */
-@import url("/blogs/css/common-css/responsive-global.css");
+@import url("./responsive-global.css");
 
 /* =========================================
    2. DESIGN SYSTEM & VARIABLES

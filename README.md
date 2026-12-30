@@ -19,10 +19,10 @@ Editorial UI/UX design and technology journal by **Manav Tyagi** — live at [ma
 ## Local Preview
 
 ```bash
-python3 -m http.server 4173 --bind 127.0.0.1
+node scripts/serve.mjs
 ```
 
-Open `http://127.0.0.1:4173/`. Always serve over HTTP (root-absolute paths).
+Open `http://127.0.0.1:4173/blogs/`. Internal asset and article links use portable relative paths (`./` from `index.html`, `../` inside `blog/*.html`), so plain static servers (`python3 -m http.server`, VS Code Live Server) and production (`https://manavportfolio.in/blogs/`) both work without rewriting.
 
 ## Rule Book & Checks
 

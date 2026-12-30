@@ -15,10 +15,10 @@
 
   const POSTS_PER_PAGE = 9;
   const FEATURED_CONFIG = [
-    { id: 25, heroImage: '/blogs/Images/editorial/hero-flagship.jpg', alt: 'Minimalist dark design studio with warm coral and wine lighting' },
-    { id: 22, heroImage: '/blogs/Images/blog-banner-img/blogs-banner/blog-22.png', alt: 'Designer workspace exploring multi-screen layouts on a dark monitor' },
-    { id: 10, heroImage: '/blogs/Images/blog-banner-img/blogs-banner/blog-10.png', alt: 'Refractive translucent glass UI panels suspended in architectural light' },
-    { id: 17, heroImage: '/blogs/Images/blog-banner-img/blogs-banner/blog-17.png', alt: 'Isometric diagram of color tokens, typography, and component primitives' },
+    { id: 25, heroImage: './Images/editorial/hero-flagship.jpg', alt: 'Minimalist dark design studio with warm coral and wine lighting' },
+    { id: 22, heroImage: './Images/blog-banner-img/blogs-banner/blog-22.png', alt: 'Designer workspace exploring multi-screen layouts on a dark monitor' },
+    { id: 10, heroImage: './Images/blog-banner-img/blogs-banner/blog-10.png', alt: 'Refractive translucent glass UI panels suspended in architectural light' },
+    { id: 17, heroImage: './Images/blog-banner-img/blogs-banner/blog-17.png', alt: 'Isometric diagram of color tokens, typography, and component primitives' },
   ];
 
   const posts = (typeof blogPosts !== 'undefined' && Array.isArray(blogPosts))

@@ -41,7 +41,7 @@
 /* ── HERO SECTION SHELL ── */
 .hero.blog-post-hero {
     position: relative;
-    min-height: 82vh;
+    min-height: 1950px;
     overflow: hidden;
     display: flex;
     align-items: flex-end;       /* content sits at bottom over image */

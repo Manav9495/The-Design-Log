@@ -301,19 +301,19 @@ function initTestimonials() {
             name: "A.K. TYAGI",
             role: "Managing Director, Ayushi Elevators",
             text: "Manav's attention to detail and technical expertise transformed our user interface. He delivered exceptional results that exceeded our expectations and significantly improved our conversion rates.",
-            image: "/blogs/Images/Testimonials/a-k-tyagi.png"
+            image: "../Images/Testimonials/a-k-tyagi.png"
         },
         {
             name: "Jitender Singh",
             role: "Project Lead, BharatEarns",
             text: "During his time at BharatEarns, Manav demonstrated exceptional design skills. His fintech UI/UX work enhanced user trust and engagement across platforms.",
-            image: "/blogs/Images/bharatearns/BE-Main.png"
+            image: "../Images/bharatearns/BE-Main.png"
         },
         {
             name: "Shubham Sharma",
             role: "Co-Founder and Managing Partner, DKSS Legal",
             text: "I’m extremely happy with the work delivered. The approach was professional, detail-oriented, and aligned perfectly with our legal brand. The outcome reflected strong design thinking and a clear understanding of credibility, trust, and user experience. Highly recommended.",
-            image: "/blogs/Images/Testimonials/shubham-dkss.jpg"
+            image: "../Images/Testimonials/shubham-dkss.jpg"
         }
     ];
 
@@ -856,17 +856,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const navPlaceholder = document.getElementById("navbar-placeholder");
         if (!navPlaceholder) return;
         try {
-            const res = await fetch("/blogs/common-html-files/nav.html");
+            const res = await fetch("../common-html-files/nav.html");
             const data = await res.text();
             navPlaceholder.innerHTML = data;
 
-            const navbar = document.querySelector('.navbar');
-            const handleScroll = () => {
-                if (window.scrollY > 50) navbar.classList.add('scrolled');
-                else navbar.classList.remove('scrolled');
-            };
-            window.addEventListener('scroll', handleScroll);
-            handleScroll();
+            /* Navbar scrolled state is now handled by design-log.js (via #siteHeader/.is-scrolled).
+               Common-loader handler removed to avoid conflict with design-log styles. */
 
             // Mega Menu Integration
             const initMegaMenu = () => {
@@ -1013,7 +1008,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Preloader first  →  2. Navbar second  →  3. Everything else
     (async function () {
         // STEP 1: Load preloader (blocks everything until visible)
-        await loadComponent('preloader-placeholder', '/blogs/common-html-files/preloader.html', initPreloader);
+        await loadComponent('preloader-placeholder', '../common-html-files/preloader.html', initPreloader);
 
         // NOW reveal the page body — preloader is in place covering everything
         document.body.classList.add('page-ready');
@@ -1023,7 +1018,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // STEP 3: Load all remaining sections in parallel (non-blocking)
         const remainingComponents = [
-            ['blogs-co-placeholder', '/blogs/common-html-files/blogs.c.html', () => { if (window.initMoreBlogs) window.initMoreBlogs(); }]
+            ['blogs-co-placeholder', '../common-html-files/blogs.c.html', () => { if (window.initMoreBlogs) window.initMoreBlogs(); }]
         ];
 
         remainingComponents.forEach(([id, path, callback]) => loadComponent(id, path, callback));
@@ -1075,7 +1070,7 @@ document.addEventListener('click', function (e) {
 });
 
 // Load Footer
-fetch("/blogs/common-html-files/footer.html")
+fetch("../common-html-files/footer.html")
     .then(res => res.text())
     .then(data => {
         document.getElementById("footer-placeholder").innerHTML = data;

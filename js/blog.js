@@ -13,12 +13,12 @@ const blogPosts = [
         category: "design",
         date: "Sep 29, 2025",
         readTime: "3 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-1.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-1.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/1st-blog.html",
+        linkReadMore: "./blog/1st-blog.html",
     },
     {
         id: 2,
@@ -27,12 +27,12 @@ const blogPosts = [
         category: "design",
         date: "Oct 02, 2025",
         readTime: "10 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-2.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-2.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/2nd-blog.html",
+        linkReadMore: "./blog/2nd-blog.html",
     },
     {
         id: 3,
@@ -41,12 +41,12 @@ const blogPosts = [
         category: ["design", "technology"],
         date: "Nov 08, 2025",
         readTime: "10 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-3.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-3.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/3rd-blog.html",
+        linkReadMore: "./blog/3rd-blog.html",
     },
     {
         id: 4,
@@ -55,12 +55,12 @@ const blogPosts = [
         category: "development",
         date: "Nov 20, 2025",
         readTime: "8 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-4.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-4.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/4th-blog.html",
+        linkReadMore: "./blog/4th-blog.html",
     },
     {
         id: 5,
@@ -69,12 +69,12 @@ const blogPosts = [
         category: "development",
         date: "Nov 28, 2025",
         readTime: "8 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-5.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-5.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/5th-blog.html",
+        linkReadMore: "./blog/5th-blog.html",
     },
     {
         id: 6,
@@ -83,12 +83,12 @@ const blogPosts = [
         category: "tutorials",
         date: "Dec 10, 2025",
         readTime: "9 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-6.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-6.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/6th-blog.html",
+        linkReadMore: "./blog/6th-blog.html",
     },
     {
         id: 7,
@@ -97,12 +97,12 @@ const blogPosts = [
         category: "design",
         date: "Dec 18, 2025",
         readTime: "8 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-7.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-7.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/7th-blog.html",
+        linkReadMore: "./blog/7th-blog.html",
     },
     {
         id: 8,
@@ -111,12 +111,12 @@ const blogPosts = [
         category: ["design", "technology"],
         date: "Dec 23, 2025",
         readTime: "8 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-8.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-8.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/8th-blog.html",
+        linkReadMore: "./blog/8th-blog.html",
     },
     {
         id: 9,
@@ -125,12 +125,12 @@ const blogPosts = [
         category: ["design", "technology"],
         date: "Dec 30, 2025",
         readTime: "8 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-9.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-9.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/9th-blog.html",
+        linkReadMore: "./blog/9th-blog.html",
     },
     {
         id: 10,
@@ -139,12 +139,12 @@ const blogPosts = [
         category: ["design", "development"],
         date: "Jan 04, 2026",
         readTime: "10 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-10.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-10.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/10th-blog.html"
+        linkReadMore: "./blog/10th-blog.html"
     },
     {
         id: 11,
@@ -153,12 +153,12 @@ const blogPosts = [
         category: ["design", "development", "tutorials"],
         date: "Jan 11, 2026",
         readTime: "10 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-11.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-11.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/11th-blog.html"
+        linkReadMore: "./blog/11th-blog.html"
     },
     {
         id: 12,
@@ -167,12 +167,12 @@ const blogPosts = [
         category: ["design", "development", "tutorials", "technology"],
         date: "Jan 17, 2026",
         readTime: "10 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-12.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-12.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/12th-blog.html"
+        linkReadMore: "./blog/12th-blog.html"
     },
     {
         id: 13,
@@ -181,12 +181,12 @@ const blogPosts = [
         category: ["design", "technology", "trends"],
         date: "Jan 24, 2026",
         readTime: "8 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-13.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-13.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/13th-blog.html"
+        linkReadMore: "./blog/13th-blog.html"
     },
     {
         id: 14,
@@ -195,12 +195,12 @@ const blogPosts = [
         category: ["development", "design", "tutorials"],
         date: "Feb 05, 2026",
         readTime: "12 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-14.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-14.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/14th-blog.html"
+        linkReadMore: "./blog/14th-blog.html"
     },
     {
         id: 15,
@@ -209,12 +209,12 @@ const blogPosts = [
         category: ["technology", "development"],
         date: "Feb 07, 2026",
         readTime: "14 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-15.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-15.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/15th-blog.html"
+        linkReadMore: "./blog/15th-blog.html"
     },
     {
         id: 16,
@@ -223,12 +223,12 @@ const blogPosts = [
         category: ["design", "technology", "tools"],
         date: "Feb 12, 2026",
         readTime: "10 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-16.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-16.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/16th-blog.html"
+        linkReadMore: "./blog/16th-blog.html"
     },
     {
         id: 17,
@@ -237,12 +237,12 @@ const blogPosts = [
         category: ["design", "tutorials", "development"],
         date: "Feb 18, 2026",
         readTime: "14 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-17.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-17.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/17th-blog.html"
+        linkReadMore: "./blog/17th-blog.html"
     },
     {
         id: 18,
@@ -251,12 +251,12 @@ const blogPosts = [
         category: ["technology", "design", "trends"],
         date: "Feb 26, 2026",
         readTime: "12 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-18.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-18.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/18th-blog.html"
+        linkReadMore: "./blog/18th-blog.html"
     },
     {
         id: 19,
@@ -265,12 +265,12 @@ const blogPosts = [
         category: ["design", "tools", "technology"],
         date: "Mar 10, 2026",
         readTime: "12 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-19.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-19.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/19th-blog.html"
+        linkReadMore: "./blog/19th-blog.html"
     },
     {
         id: 20,
@@ -279,12 +279,12 @@ const blogPosts = [
         category: ["technology", "development", "tools"],
         date: "Mar 15, 2026",
         readTime: "14 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-20.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-20.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/20th-blog.html"
+        linkReadMore: "./blog/20th-blog.html"
     },
     {
         id: 21,
@@ -293,12 +293,12 @@ const blogPosts = [
         category: ["design", "tools", "technology"],
         date: "Mar 22, 2026",
         readTime: "12 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-21.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-21.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/21st-blog.html"
+        linkReadMore: "./blog/21st-blog.html"
     },
     {
         id: 22,
@@ -307,12 +307,12 @@ const blogPosts = [
         category: ["design", "tools", "technology"],
         date: "Apr 04, 2026",
         readTime: "10 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-22.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-22.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/22nd-blog.html"
+        linkReadMore: "./blog/22nd-blog.html"
     },
     {
         id: 23,
@@ -321,12 +321,12 @@ const blogPosts = [
         category: ["design", "technology"],
         date: "Apr 10, 2026",
         readTime: "9 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-23.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-23.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/23rd-blog.html"
+        linkReadMore: "./blog/23rd-blog.html"
     },
     {
         id: 24,
@@ -335,12 +335,12 @@ const blogPosts = [
         category: ["design", "technology", "tools"],
         date: "Apr 19, 2026",
         readTime: "11 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-24.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-24.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/24th-blog.html"
+        linkReadMore: "./blog/24th-blog.html"
     },
     {
         id: 25,
@@ -349,15 +349,35 @@ const blogPosts = [
         category: ["design", "development", "technology"],
         date: "Jun 02, 2026",
         readTime: "10 min read",
-        image: "/blogs/Images/blog-banner-img/blogs-banner/blog-25.png",
+        image: "./Images/blog-banner-img/blogs-banner/blog-25.png",
         author: {
             name: "Manav Tyagi",
-            avatar: "/blogs/Images/logo/111.jpg"
+            avatar: "./Images/logo/111.jpg"
         },
-        linkReadMore: "/blogs/blog/25th-blog.html"
+        linkReadMore: "./blog/25th-blog.html"
     },
 
 ];
+
+// Resolve ./ paths relative to the repo root regardless of whether blog.js
+// is loaded from index.html (/, /blogs/) or a nested page (/blog/..., /blogs/blog/...).
+(function resolveBlogAssetBase() {
+    if (typeof document === 'undefined') return;
+    const scriptSrc = document.currentScript && document.currentScript.src;
+    if (!scriptSrc) return;
+    const rootUrl = new URL('../', scriptSrc).href;
+    blogPosts.forEach((p) => {
+        if (p.image && p.image.startsWith('./')) {
+            p.image = new URL(p.image, rootUrl).href;
+        }
+        if (p.author && p.author.avatar && p.author.avatar.startsWith('./')) {
+            p.author.avatar = new URL(p.author.avatar, rootUrl).href;
+        }
+        if (p.linkReadMore && p.linkReadMore.startsWith('./')) {
+            p.linkReadMore = new URL(p.linkReadMore, rootUrl).href;
+        }
+    });
+})();
 
 // Initial state
 let currentFilter = 'all';
