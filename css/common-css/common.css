@@ -1,0 +1,706 @@
+/* =========================================
+   0. GLOBAL FONT IMPORTS
+   ========================================= */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* =========================================
+   1. EXTERNAL COMPONENT IMPORTS
+   ========================================= */
+@import url("/css/all-css-files/root.css");
+@import url("/css/all-css-files/nav.css");
+@import url("/css/all-css-files/footer.css");
+@import url("/css/all-css-files/blogs-common.css");
+@import url("/css/all-css-files/preloader.css");
+/* =========================================
+   responsive-global IMPORTS
+   ========================================= */
+@import url("/css/common-css/responsive-global.css");
+
+/* =========================================
+   2. DESIGN SYSTEM & VARIABLES
+   ========================================= */
+:root {
+    /* Colors */
+    --primary-bg: #050505;
+    --secondary-bg: #0a0a0a;
+    --tertiary-bg: #0f0f0f;
+    --card-bg: rgba(25, 25, 25, 0.4);
+    --accent-color: #ff5757;
+    --accent-glow: rgba(255, 87, 87, 0.4);
+
+    /* Text */
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+
+    /* Borders & Shadows */
+    --border-radius-lg: 24px;
+    --border-radius-md: 16px;
+    --box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+
+    /* Liquid Glassmorphism Tokens */
+    --liquid-glass: blur(30px) saturate(180%);
+    --liquid-border: 1px solid rgba(255, 255, 255, 0.1);
+    --liquid-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+
+    /* Utilities */
+    --transition-fast: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-slow: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition: var(--transition-smooth);
+}
+
+/* =========================================
+   3. GLOBAL RESET & BASE STYLES
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    visibility: hidden;
+    /* Hide body until preloader is injected */
+}
+
+/* Reveal body once preloader is in place — added by JS */
+body.page-ready {
+    visibility: visible;
+}
+
+/* Global Glass Class */
+.liquid-glass {
+    backdrop-filter: var(--liquid-glass);
+    -webkit-backdrop-filter: var(--liquid-glass);
+    border: var(--liquid-border);
+    box-shadow: var(--liquid-highlight), var(--box-shadow);
+    border-radius: var(--border-radius-lg);
+}
+
+/* Shared Utility Classes */
+.hover-scale {
+    transition: var(--transition-smooth);
+}
+
+.hover-scale:hover {
+    transform: scale(1.02);
+}
+
+.hover-lift {
+    transition: var(--transition-fast);
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+}
+
+.text-center {
+    text-align: center !important;
+}
+
+.text-lg-start {
+    text-align: left;
+}
+
+/* =========================================
+   4. TYPOGRAPHY
+   ========================================= */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    line-height: 1.3;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    color: #fff;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+}
+
+h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+p {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.text-gradient {
+    background: linear-gradient(to right, #fff, var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* =========================================
+   5. SHARED LAYOUT COMPONENTS
+   ========================================= */
+.container,
+.about-premium-v3 {
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.container-hero,
+.container-wide,
+.container-premium {
+    max-width: 1750px !important;
+}
+
+.section {
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--accent-color);
+    margin: 1rem auto;
+    border-radius: 2px;
+}
+
+/* 
+ * UNIFIED BUTTON SYSTEM STYLES (MODERN & CONSISTENT)
+ * Contains: Base logic, Cyber (Angled), Pill, and Compact variations.
+ * Uses variables from /PortfolioMain/css/portfolio.css
+ */
+
+/* =========================================
+   1. BASE BUTTON LOGIC (Shared Attributes)
+   ========================================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 36px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    text-decoration: none !important;
+    font-size: 0.95rem;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    letter-spacing: 1px;
+    border: none;
+    outline: none;
+    color: #fff;
+}
+
+/* Icon refinement */
+.btn i,
+.btn svg {
+    margin-left: 10px;
+    font-size: 0.9em;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.btn:hover i,
+.btn:hover svg {
+    transform: translateX(5px) rotate(-10deg);
+}
+
+/* =========================================
+   2. CYBER BUTTON (Angled Corners - High Visibility)
+   ========================================= */
+.btn-cyber,
+.btn-primary {
+    background: var(--accent-color, #ff5757);
+    color: #fff !important;
+    text-transform: uppercase;
+    font-weight: 900;
+    padding: 18px 45px;
+    clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+    box-shadow: 0 10px 20px rgba(255, 87, 87, 0.3);
+}
+
+.btn-cyber::before,
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
+    z-index: -1;
+}
+
+.btn-cyber:hover,
+.btn-primary:hover {
+    transform: translateY(-5px);
+    background: #ff6b6b;
+    box-shadow: 0 15px 30px rgba(255, 87, 87, 0.5);
+}
+
+.btn-cyber:hover::before,
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+/* =========================================
+   3. PILL BUTTON (Glassmorphic / Outlined)
+   ========================================= */
+.btn-pill,
+.btn-secondary,
+.btn-outline {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 100px;
+    color: #fff !important;
+}
+
+.btn-pill:hover,
+.btn-secondary:hover,
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   4. WHITE/GLOW BUTTON (For Dark Contexts/Cards)
+   ========================================= */
+.btn-white,
+.btn-white-fill {
+    background: #fff;
+    color: #000 !important;
+    border-radius: 50px;
+    padding: 14px 32px;
+}
+
+.btn-white:hover,
+.btn-white-fill:hover {
+    background: var(--accent-color, #ff5757);
+    color: #fff !important;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(255, 87, 87, 0.3);
+}
+
+/* =========================================
+   6. COMPACT CYBER (Slider/Featured Logic)
+   ========================================= */
+.btn-compact-cyber {
+    display: inline-block;
+    padding: 14px 30px;
+    background: #fff;
+    color: #000 !important;
+    font-weight: 800;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    transition: var(--transition-fast);
+}
+
+.btn-compact-cyber:hover {
+    background: var(--accent-color, #ff5757);
+    color: #fff !important;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(255, 87, 87, 0.3);
+}
+
+/* =========================================
+   7. COMPONENT SPECIFIC BUTTONS
+   ========================================= */
+
+/* Filter Buttons (Used in Blogs/Projects/Gallery) */
+.filter-btn,
+.gallery-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.6);
+    padding: 12px 28px;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    outline: none;
+}
+
+.filter-btn:hover,
+.gallery-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.filter-btn.active,
+.gallery-btn.active {
+    background: var(--accent-color, #ff5757);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 10px 20px rgba(255, 87, 87, 0.25);
+}
+
+/* Slideshow / Carousel Navigation Buttons */
+.slideshow-btn,
+.nav-btn,
+.c-nav-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    backdrop-filter: blur(10px);
+    z-index: 10;
+}
+
+.slideshow-btn:hover,
+.nav-btn:hover,
+.c-nav-btn:hover {
+    background: var(--accent-color, #ff5757);
+    border-color: var(--accent-color, #ff5757);
+    color: #fff;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 87, 87, 0.3);
+}
+
+/* Navigation View All Buttons */
+.btn-view-all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none !important;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: var(--transition-smooth);
+}
+
+.btn-view-all:hover {
+    background: var(--accent-color, #ff5757);
+    border-color: var(--accent-color, #ff5757);
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 87, 87, 0.3);
+}
+
+/* =========================================
+   8. RESPONSIVENESS & SIZE VARIANTS
+   ========================================= */
+.btn-sm {
+    padding: 10px 24px;
+    font-size: 0.85rem;
+}
+
+.btn-lg {
+    padding: 20px 50px;
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   6. PREMIUM SECTION HEADINGS
+   ========================================= */
+.section-heading-premium,
+.premium-section-header {
+    position: relative;
+    margin-bottom: 60px;
+    text-align: left;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.section-heading-premium.text-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.heading-eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+    background: rgba(255, 87, 87, 0.1);
+    border: 1px solid rgba(255, 87, 87, 0.2);
+    padding: 8px 16px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+}
+
+.heading-title-large {
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800;
+    text-align: left;
+    background: linear-gradient(to bottom right, #fff 20%, #ff5757);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin: 0 0 15px 0;
+}
+
+.heading-subtitle {
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.6);
+    max-width: 600px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.heading-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    width: 100%;
+}
+
+/* =========================================
+   7. COMPACT PREMIUM PROJECT SLIDER
+   ========================================= */
+.compact-projects-section {
+    padding: 80px 0;
+    background: #080808;
+    position: relative;
+    overflow: hidden;
+}
+
+.compact-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.compact-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+.c-slide-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    height: 100%;
+    background: #111;
+    border-radius: 30px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+}
+
+.c-slide-content {
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #111;
+}
+
+.c-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 20px;
+    line-height: 1.1;
+}
+
+/* =========================================
+   8. REVEAL ANIMATIONS
+   ========================================= */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: var(--transition-slow);
+}
+
+.reveal-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: var(--transition-slow);
+}
+
+.reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: var(--transition-slow);
+}
+
+.reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.delay-1 {
+    animation-delay: 0.2s;
+}
+
+.delay-2 {
+    animation-delay: 0.4s;
+}
+
+/* =========================================
+   9. CONSOLIDATED RESPONSIVE QUERIES
+   ========================================= */
+
+/* Laptops & Small Desktops */
+@media (max-width: 992px) {
+    .section {
+        padding: 80px 0;
+    }
+
+    .text-lg-start {
+        text-align: center;
+    }
+
+    .c-slide-inner {
+        grid-template-columns: 1fr;
+        grid-template-rows: 250px 1fr;
+    }
+
+    .c-slide-content {
+        padding: 40px;
+    }
+
+    .exp-card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .certification-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+
+/* Tablets & Large Phones */
+@media (max-width: 768px) {
+    .section {
+        padding: 60px 0;
+    }
+
+    .heading-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .heading-title-large {
+        text-align: center;
+    }
+
+    .btn {
+        width: 100%;
+        min-width: 180px;
+    }
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+    .heading-title-large {
+        font-size: 2.5rem;
+    }
+
+    .c-title {
+        font-size: 2.2rem;
+    }
+
+    .hero-title-main {
+        font-size: 2.8rem;
+    }
+}

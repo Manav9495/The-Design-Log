@@ -1,0 +1,438 @@
+/* =========================================
+   PRELOADER — Horizontal Accordion Opening
+   ========================================= */
+
+/* --- 1. Container --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 9999;
+    overflow: hidden;
+    pointer-events: all;
+    visibility: visible;
+    /* Always visible even when body is hidden */
+}
+
+/* --- 2. Accordion Panels (Horizontal) --- */
+.accordion-panels {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: row;
+    z-index: 1;
+}
+
+.accordion-panel {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+    transition: transform 1.2s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.panel-1 {
+    background: #060606;
+}
+
+.panel-2 {
+    background: #090909;
+}
+
+.panel-3 {
+    background: #070707;
+}
+
+.panel-4 {
+    background: #0a0a0a;
+}
+
+.panel-5 {
+    background: #080808;
+}
+
+.panel-6 {
+    background: #080808;
+}
+
+.panel-7 {
+    background: #0a0a0a;
+}
+
+.panel-8 {
+    background: #070707;
+}
+
+.panel-9 {
+    background: #090909;
+}
+
+.panel-10 {
+    background: #060606;
+}
+
+/* Subtle grain texture */
+.panel-grain {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    background-size: 128px 128px;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Accent edge lines between panels (vertical dividers) */
+.panel-edge {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 100%;
+}
+
+.panel-edge.right {
+    right: 0;
+    background: linear-gradient(180deg,
+            transparent 0%,
+            rgba(255, 87, 87, 0.3) 20%,
+            rgba(255, 87, 87, 0.6) 50%,
+            rgba(255, 87, 87, 0.3) 80%,
+            transparent 100%);
+    box-shadow: 0 0 12px rgba(255, 87, 87, 0.15);
+}
+
+.panel-edge.left {
+    left: 0;
+    background: linear-gradient(180deg,
+            transparent 0%,
+            rgba(255, 87, 87, 0.3) 20%,
+            rgba(255, 87, 87, 0.6) 50%,
+            rgba(255, 87, 87, 0.3) 80%,
+            transparent 100%);
+    box-shadow: 0 0 12px rgba(255, 87, 87, 0.15);
+}
+
+/* Edge shimmer animation (vertical) */
+.panel-edge::after {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: -100%;
+    width: 3px;
+    height: 40%;
+    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    animation: edgeShimmer 3.5s ease-in-out infinite;
+}
+
+@keyframes edgeShimmer {
+    0% {
+        top: -40%;
+    }
+
+    100% {
+        top: 140%;
+    }
+}
+
+/* --- 3. Horizontal Accordion Open (10 panels, staggered from edges to center) --- */
+#preloader.accordion-open .panel-1 {
+    transform: translateX(-120%);
+    transition-delay: 0s;
+}
+
+#preloader.accordion-open .panel-2 {
+    transform: translateX(-120%);
+    transition-delay: 0.04s;
+}
+
+#preloader.accordion-open .panel-3 {
+    transform: translateX(-120%);
+    transition-delay: 0.08s;
+}
+
+#preloader.accordion-open .panel-4 {
+    transform: translateX(-120%);
+    transition-delay: 0.12s;
+}
+
+#preloader.accordion-open .panel-5 {
+    transform: scaleX(0);
+    transition-delay: 0.16s;
+}
+
+#preloader.accordion-open .panel-6 {
+    transform: scaleX(0);
+    transition-delay: 0.16s;
+}
+
+#preloader.accordion-open .panel-7 {
+    transform: translateX(120%);
+    transition-delay: 0.12s;
+}
+
+#preloader.accordion-open .panel-8 {
+    transform: translateX(120%);
+    transition-delay: 0.08s;
+}
+
+#preloader.accordion-open .panel-9 {
+    transform: translateX(120%);
+    transition-delay: 0.04s;
+}
+
+#preloader.accordion-open .panel-10 {
+    transform: translateX(120%);
+    transition-delay: 0s;
+}
+
+/* Core fades out before panels split */
+#preloader.accordion-open .preloader-core {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.4s cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+/* Orbs fade */
+#preloader.accordion-open .preloader-backdrop {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+/* --- 4. Ambient Background --- */
+.preloader-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.2;
+}
+
+.orb.one {
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, #ff5757 0%, transparent 70%);
+    top: -20%;
+    left: -20%;
+    animation: orbDrift 8s infinite alternate ease-in-out;
+}
+
+.orb.two {
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(circle, #4facfe 0%, transparent 70%);
+    bottom: -15%;
+    right: -15%;
+    animation: orbDrift 10s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes orbDrift {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        transform: translateY(40px) scale(1.08);
+    }
+}
+
+/* --- 5. Central Preloader Content --- */
+.preloader-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    transition: all 0.5s ease;
+}
+
+/* Logo */
+.preloader-logo-wrap {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.preloader-logo {
+    width: 50px;
+    height: auto;
+    filter: drop-shadow(0 0 20px rgba(255, 87, 87, 0.5));
+    animation: logoPulse 2.5s ease-in-out infinite;
+}
+
+.logo-ring {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 87, 87, 0.25);
+    animation: ringExpand 2.5s ease-in-out infinite;
+}
+
+.logo-ring::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    animation: ringExpand 2.5s ease-in-out infinite 0.3s;
+}
+
+@keyframes logoPulse {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 20px rgba(255, 87, 87, 0.5));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 35px rgba(255, 87, 87, 0.8));
+    }
+}
+
+@keyframes ringExpand {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* Counter */
+.counter-wrapper {
+    text-align: center;
+}
+
+.counter-display {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 900;
+    font-size: 5.5rem;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.7);
+    display: inline-flex;
+    align-items: flex-start;
+}
+
+#load-percentage {
+    background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.4) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0;
+}
+
+.percent {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ff5757;
+    margin-top: 12px;
+    margin-left: 4px;
+    -webkit-text-stroke: 0;
+}
+
+/* Progress Bar */
+.progress-track {
+    width: 180px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff5757, #ff8a8a);
+    border-radius: 2px;
+    position: relative;
+    box-shadow: 0 0 12px rgba(255, 87, 87, 0.6);
+    transition: width 0.1s linear;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -2px;
+    width: 6px;
+    height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #fff, 0 0 16px rgba(255, 87, 87, 0.5);
+}
+
+/* Terminal Status */
+.terminal-status {
+    font-family: 'Courier New', monospace;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.25);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* --- 6. Glitch Effect (Applied via JS) --- */
+.glitch-anim {
+    animation: glitch 0.15s cubic-bezier(.25, .46, .45, .94) both infinite;
+}
+
+@keyframes glitch {
+    0% {
+        transform: translate(0);
+    }
+
+    20% {
+        transform: translate(-2px, 2px);
+    }
+
+    40% {
+        transform: translate(-2px, -2px);
+    }
+
+    60% {
+        transform: translate(2px, 2px);
+    }
+
+    80% {
+        transform: translate(2px, -2px);
+    }
+
+    100% {
+        transform: translate(0);
+    }
+}
+
+/* --- 7. Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+
+    .accordion-panel,
+    .preloader-core {
+        transition-duration: 0.3s !important;
+    }
+
+    .panel-edge::after,
+    .orb,
+    .preloader-logo,
+    .logo-ring {
+        animation: none !important;
+    }
+}

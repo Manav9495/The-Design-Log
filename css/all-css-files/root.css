@@ -1,0 +1,248 @@
+/* 
+ * MAIN PROJECT GLOBAL STYLES (PORTFOLIO.CSS)
+ * Contains: Design System, Global Reset, Typography, Shared Layout Components, and Animations.
+ */
+
+/* =========================================
+   1. DESIGN SYSTEM & VARIABLES
+   ========================================= */
+:root {
+  /* Colors */
+  --primary-bg: #050505;
+  --secondary-bg: #0a0a0a;
+  --tertiary-bg: #0f0f0f;
+  --card-bg: rgba(25, 25, 25, 0.4);
+  --accent-color: #ff5757;
+  --accent-glow: rgba(255, 87, 87, 0.4);
+
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+
+  /* Borders & Shadows */
+  --border-radius-lg: 24px;
+  --border-radius-md: 16px;
+  --box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+
+  /* Liquid Glassmorphism Tokens */
+  --liquid-glass: blur(30px) saturate(180%);
+  --liquid-border: 1px solid rgba(255, 255, 255, 0.1);
+  --liquid-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+
+  /* Utilities */
+  --transition-fast: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition: var(--transition-smooth);
+}
+
+/* =========================================
+   REVEAL ANIMATIONS (Utility classes)
+   ========================================= */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: var(--transition-slow);
+}
+
+.reveal-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: var(--transition-slow);
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: var(--transition-slow);
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.hover-lift {
+  transition: var(--transition-fast);
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+}
+
+/* =========================================
+   2. GLOBAL RESET & BASE STYLES
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Global Glass Class */
+.hover-scale {
+  transition: var(--transition-smooth);
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+.liquid-glass {
+  backdrop-filter: var(--liquid-glass);
+  -webkit-backdrop-filter: var(--liquid-glass);
+  border: var(--liquid-border);
+  box-shadow: var(--liquid-highlight),
+    var(--box-shadow);
+  border-radius: var(--border-radius-lg);
+}
+
+/* =========================================
+   3. TYPOGRAPHY
+   ========================================= */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.3;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+/* =========================================
+   4. SHARED LAYOUT COMPONENTS
+   ========================================= */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 100px 0;
+  position: relative;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: var(--accent-color);
+  margin: 1rem auto;
+  border-radius: 2px;
+}
+
+.text-center {
+  text-align: center !important;
+}
+
+.text-lg-start {
+  text-align: left;
+}
+
+/* =========================================
+   11. ANIMATIONS & KEYFRAMES
+   ========================================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.2s;
+}
+
+.delay-2 {
+  animation-delay: 0.4s;
+}
+
+/* =========================================
+   12. CONSOLIDATED RESPONSIVE QUERIES
+   ========================================= */
+
+/* Laptops & Small Desktops */
+
+/* Tablets & Large Phones */
+
+/* Small Phones */

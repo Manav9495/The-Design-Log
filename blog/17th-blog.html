@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>Building a Design System from Scratch — A Complete Guide | The Design Log</title>
+
+  <meta property="og:title" content="Building a Design System from Scratch — A Complete Guide | The Design Log">
+  <meta property="og:description"
+    content="UI/UX designer crafting seamless digital experiences.">
+  <meta property="og:image" content="https://manavportfolio.in/Images/Hero.png">
+
+  <meta name="description"
+    content="Learn how to build a design system from scratch. This in-depth guide covers tokens, components, documentation, governance, and real-world lessons from a UI/UX designer">
+  <meta name="keywords" content="Manav Tyagi, Portfolio, UI/UX Designer, Case Studies">
+  <meta name="author" content="Manav Tyagi">
+  <meta name="robots" content="index, follow">
+
+    <!-- SEO Meta -->
+
+    <!-- Open Graph -->
+            
+    <!-- Bootstrap CSS -->
+  <!-- Preconnect Hints — faster CDN & font loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/Images/logo/favicon-manav.png">
+    <link rel="apple-touch-icon" href="/Images/logo/favicon-manav.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Home-Page-CSS -->
+    <link rel="stylesheet" href="/css/common-css/common.css" />
+    <link rel="stylesheet" href="/css/all-css-files/blog-page.css">
+
+    <!-- Animation Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
+<body>
+    <div id="preloader-placeholder"></div>
+
+    <!-- Navbar -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Background Image -->
+        <div class="hero-bg-image">
+            <img src="/Images/blog-banner-img/blogs-banner/blog-17.png" alt="Building a Design System from Scratch" loading="lazy">
+            <div class="hero-overlay-gradient"></div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="hero-grid-lines"></div>
+            <!-- Noise Overlay -->
+            <div class="noise-overlay"></div>
+        </div>
+
+        <div class="container container-hero">
+            <div class="row align-items-center">
+                <div class="col-lg-9 hero-content-left">
+
+                    <div class="hero-tagline">
+                        <div class="tag-line"></div>
+                        <span class="tag-text">Design Systems · UI/UX</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Building a <span class="highlight-neon">Design System</span> from Scratch
+                    </h1>
+
+                    <div class="hero-meta-grid">
+                        <div class="meta-box">
+                            <span class="meta-label">Author</span>
+                            <span class="meta-value">Manav Tyagi</span>
+                        </div>
+                        <div class="meta-box">
+                            <span class="meta-label">Published</span>
+                            <span class="meta-value">Feb 18, 2026</span>
+                        </div>
+                        <div class="meta-box">
+                            <span class="meta-label">Read Time</span>
+                            <span class="meta-value">14 min read</span>
+                        </div>
+                    </div>
+
+                    <p class="hero-desc">
+                        A design system isn't just a Figma library — it's the single source of truth that keeps your
+                        product consistent, your team aligned, and your velocity high. Here's how to build one that
+                        actually works, based on real-world experience.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="section">
+        <div class="blog-content">
+
+            <div class="blog-layout-wrapper">
+                <!-- MAIN CONTENT COLUMN -->
+                <div class="blog-main-column">
+
+                    <!-- 1. Introduction: Why Build a Design System? -->
+                    <div class="blog-section reveal-up">
+                        <div class="section-heading-premium text-start mb-5">
+                            <span class="heading-eyebrow">The Foundation</span>
+                            <h2 class="heading-title-large">Why Build a Design System?</h2>
+                            <div class="heading-footer">
+                                <p class="heading-subtitle drop-cap">
+                                    Every mature digital product eventually hits a wall: inconsistent buttons across
+                                    pages, five different shades of "brand blue," developers guessing spacing values,
+                                    and designers reinventing the wheel with every new feature. A design system solves
+                                    all of this by creating a <strong>shared language</strong> between design and
+                                    engineering.
+                                </p>
+                                <p class="heading-subtitle">
+                                    But a design system isn't just a component library. It's a living ecosystem of
+                                    <strong>design tokens</strong>, <strong>reusable components</strong>,
+                                    <strong>pattern documentation</strong>, and <strong>governance principles</strong>
+                                    that scale with your product. Whether you're a solo designer building your
+                                    portfolio or a team shipping enterprise software, the principles are the same.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Blue Alert Box -->
+                        <div class="content-alert-box blue">
+                            <div class="alert-icon"><i class="fas fa-lightbulb"></i></div>
+                            <div class="alert-content">
+                                <p><strong>Key Insight:</strong> Companies like Airbnb, Shopify, and Google have
+                                    publicly credited their design systems with reducing design-to-dev handoff time
+                                    by 30–50%. The investment pays for itself within months.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Step 1: Audit & Inventory -->
+                    <div class="blog-section reveal-up">
+                        <div class="section-heading-premium text-start mb-5">
+                            <span class="heading-eyebrow">Step 01</span>
+                            <h2 class="heading-title-large">Audit Your Existing UI</h2>
+                            <div class="heading-footer">
+                                <p class="heading-subtitle">
+                                    Before designing anything new, you need to understand what you already have. A
+                                    <strong>UI audit</strong> is the process of cataloging every unique visual element
+                                    across your product — buttons, inputs, cards, modals, typography styles, colors,
+                                    spacing patterns, and icons.
+                                </p>
+                                <p class="heading-subtitle">
+                                    Open every page and screen. Screenshot every component variant. You'll likely
+                                    discover that what you thought were "3 button styles" are actually 12 slightly
+                                    different ones scattered across the codebase. This is normal — and it's exactly
+                                    why you need a system.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="pro-list-wrapper">
+                            <ul class="pro-list">
+                                <li>
+                                    <div class="pro-list-icon-wrapper"><i class="fas fa-search"></i></div>
+                                    <div>
+                                        <div class="pro-list-title">Visual Inventory</div>
+                                        <div class="pro-list-desc">Screenshot every unique UI element across all
+                                            screens. Group them by type: buttons, inputs, cards, navigation, modals,
+                                            typography, etc. Tools like Figma's "Select All with Same Properties"
+                                            make this faster.</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pro-list-icon-wrapper"><i class="fas fa-code"></i></div>
+                                    <div>
+                                        <div class="pro-list-title">Code Audit</div>
+                                        <div class="pro-list-desc">Work with your developers to grep the codebase for
+                                            duplicate CSS classes, inline styles, and inconsistent component
+                                            implementations. This reveals the gap between design intent and what
+                                            actually shipped.</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pro-list-icon-wrapper"><i class="fas fa-chart-bar"></i></div>
+                                    <div>
+                                        <div class="pro-list-title">Usage Frequency</div>
+                                        <div class="pro-list-desc">Rank components by how often they appear. A button
+                                            that shows up on every page is higher priority than a specialty chart
+                                            widget used once. Focus your system on the 20% of components that cover
+                                            80% of use cases.</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 3. Step 2: Design Tokens -->
+                    <div class="blog-section reveal-up">
+                        <div class="section-heading-premium text-start mb-5">
+                            <span class="heading-eyebrow">Step 02</span>
+                            <h2 class="heading-title-large">Define Your Design Tokens</h2>
+                            <div class="heading-footer">
+                                <p class="heading-subtitle">
+                                    Design tokens are the <strong>atomic building blocks</strong> of your system —
+                                    the named values for colors, spacing, typography, shadows, border radii, and
+                                    motion. Think of them as CSS custom properties with purpose and meaning.
+                                </p>
+                                <p class="heading-subtitle">
+                                    Instead of <code>color: #1a73e8</code>, you use <code>var(--color-primary)</code>.
+                                    Instead of <code>padding: 16px</code>, you use <code>var(--space-4)</code>. This
+                                    abstraction is what makes your system themeable, scalable, and maintainable.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="premium-table-wrapper table-responsive">
+                            <table class="premium-table">
+                                <thead>
+                                    <tr>
+                                        <th width="25%">Token Category</th>
+                                        <th>Example Variable</th>
+                                        <th>Example Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Color — Brand</strong></td>
+                                        <td><code>--color-primary</code></td>
+                                        <td>#6366f1 (Indigo 500)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Color — Neutral</strong></td>
+                                        <td><code>--color-gray-900</code></td>
+                                        <td>#0f172a (Slate 900)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Spacing</strong></td>
+                                        <td><code>--space-4</code></td>
+                                        <td>16px (base × 4)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Typography</strong></td>
+                                        <td><code>--font-heading</code></td>
+                                        <td>'Inter', sans-serif</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Shadows</strong></td>
+                                        <td><code>--shadow-md</code></td>
+                                        <td>0 4px 6px rgba(0,0,0,.1)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Border Radius</strong></td>
+                                        <td><code>--radius-lg</code></td>
+                                        <td>12px</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Motion</strong></td>
+                                        <td><code>--ease-out</code></td>
+                                        <td>cubic-bezier(0,.6,.4,1)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="content-alert-box green">
+                            <div class="alert-icon"><i class="fas fa-check-circle"></i></div>
+                            <div class="alert-content">
+                                <p><strong>Pro Tip:</strong> Use a layered token architecture. Define
+                                    <strong>global tokens</strong> (raw values), then map them to
+                                    <strong>semantic tokens</strong> (like <code>--color-surface</code>,
+                                    <code>--color-on-surface</code>). This makes dark mode and theming trivially
+                                    easy.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Step 3: Typography System -->
+                    <div class="blog-section reveal-up">
+                        <div class="section-heading-premium text-start mb-5">
+                            <span class="heading-eyebrow">Step 03</span>
+                            <h2 class="heading-title-large">Build Your Typography Scale</h2>
+                            <div class="heading-footer">
+                                <p class="heading-subtitle">
+                                    Typography is the backbone of any interface. A well-defined type scale prevents
+                                    the chaos of random font sizes and ensures visual rhythm. Use a
+                                    <strong>modular scale</strong> — a mathematical ratio that generates harmonious
+                                    size steps.
+                                </p>
+                                <p class="heading-subtitle">
+                                    The most popular ratio is <strong>1.25 (Major Third)</strong>. Starting from a
+                                    base of 16px, you get: 12.8px, 16px, 20px, 25px, 31.25px, 39px, 48.8px. Round
+                                    to clean values and you have a professional type scale that works at every
+                                    screen size.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <h4><i class="fas fa-text-height"></i> Heading Styles</h4>
+                                <ul>
+                                    <li><strong>Display:</strong> 48px / 700 weight — hero sections</li>
+                                    <li><strong>H1:</strong> 40px / 700 weight — page titles</li>
+                                    <li><strong>H2:</strong> 32px / 600 weight — section headers</li>
+                                    <li><strong>H3:</strong> 24px / 600 weight — subsections</li>
+                                    <li><strong>H4:</strong> 20px / 600 weight — card titles</li>
+                                </ul>
+                            </div>
+                            <div class="comparison-item">
+                                <h4><i class="fas fa-paragraph"></i> Body & Utility Styles</h4>
+                                <ul>
+                                    <li><strong>Body Large:</strong> 18px / 400 — long-form reading</li>
+                                    <li><strong>Body:</strong> 16px / 400 — default body text</li>
+                                    <li><strong>Body Small:</strong> 14px / 400 — secondary info</li>
+                                    <li><strong>Caption:</strong> 12px / 500 — labels, metadata</li>
+                                    <li><strong>Overline:</strong> 11px / 700 uppercase — eyebrows</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Step 4: Component Architecture -->
+                    <div class="blog-section reveal-up">
+                        <div class="section-heading-premium text-start mb-5">
+                            <span class="heading-eyebrow">Step 04</span>
+                            <h2 class="heading-title-large">Design Your Component Architecture</h2>
+                            <div class="heading-footer">
+                                <p class="heading-subtitle">
+                                    This is where your system truly comes alive. Components are the
+                                    <strong>reusable UI building blocks</strong> — buttons, inputs, cards, modals,
+                                    navigation, and more. The key is to design them with
+                                    <strong>variants</strong>, <strong>states</strong>, and
+                                    <strong>composability</strong> in mind.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="pro-list-wrapper">
+                            <ul class="pro-list">
+                                <li>
+                                    <div class="pro-list-icon-wrapper"><i class="fas fa-cube"></i></div>
+                                    <div>
+                                        <div class="pro-list-title">Atoms → Molecules → Organisms</div>
+                                        <div class="pro-list-desc">Follow Brad Frost's Atomic Design methodology.
+                                            Start with atoms (icons, labels, color swatches), combine them into
+                                            molecules (an input with a label and icon), then assemble organisms
+                                            (a full search bar with filters). This hierarchy prevents bloat.</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pro-list-icon-wrapper"><i class="fas fa-sliders-h"></i></div>
+                                    <div>
+                                        <div class="pro-list-title">Variants & States</div>
+                                        <div class="pro-list-desc">Every component needs defined variants (primary,
+                                            secondary, ghost, danger) and states (default, hover, focus, active,
+                                            disabled, loading). Document all permutations. A button isn't "done"
+                                            until every combination is accounted for.</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pro-list-icon-wrapper"><i class="fas fa-puzzle-piece"></i></div>
+                                    <div>
+                                        <div class="pro-list-title">Slot-Based Composition</div>
+                                        <div class="pro-list-desc">Design components with "slots" — configurable
+                                            areas where content can change. A card component should have slots for
+                                            header, media, body, and actions. This makes components flexible
+                                            without creating dozens of frozen variants.</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pro-list-icon-wrapper"><i class="fas fa-universal-access"></i></div>
+                                    <div>
+                                        <div class="pro-list-title">Accessibility Built-In</div>
+                                        <div class="pro-list-desc">Bake accessibility into every component from day
+                                            one. Focus states, ARIA labels, keyboard navigation, and color contrast
+                                            ratios (WCAG AA minimum of 4.5:1) should not be afterthoughts — they
+                                            should be requirements for every component to be marked "complete."</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="premium-table-wrapper table-responsive">
+                            <table class="premium-table">
+                                <thead>
+                                    <tr>
+                                        <th width="20%">Component</th>
+                                        <th>Variants</th>
+                                        <th>States</th>
+                                        <th>Priority</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Button</strong></td>
+                                        <td>Primary, Secondary, Ghost, Danger, Icon-only</td>
+                                        <td>Default, Hover, Focus, Active, Disabled, Loading</td>
+                                        <td>🔴 Critical</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Input</strong></td>
+                                        <td>Text, Password, Search, Textarea</td>
+                                        <td>Empty, Filled, Focus, Error, Disabled</td>
+                                        <td>🔴 Critical</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Card</strong></td>
+                                        <td>Default, Elevated, Outlined, Interactive</td>
+                                        <td>Default, Hover, Selected</td>
+                                        <td>🟡 High</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Modal</strong></td>
+                                        <td>Alert, Confirmation, Form, Full-screen</td>
+                                        <td>Open, Closing (animation)</td>
+                                        <td>🟡 High</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Navigation</strong></td>
+                                        <td>Top bar, Side nav, Bottom nav, Breadcrumb</td>
+                                        <td>Default, Active, Collapsed</td>
+                                        <td>🟡 High</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Toast / Snackbar</strong></td>
+                                        <td>Success, Error, Warning, Info</td>
+                                        <td>Entering, Visible, Dismissing</td>
+                                        <td>🟢 Medium</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 6. Step 5: Documentation -->
+                    <div class="blog-section reveal-up">
+                        <div class="section-heading-premium text-start mb-5">
+                            <span class="heading-eyebrow">Step 05</span>
+                            <h2 class="heading-title-large">Document Everything (Seriously)</h2>
+                            <div class="heading-footer">
+                                <p class="heading-subtitle">
+                                    A design system without documentation is just a pretty Figma file that nobody
+                                    uses correctly. Documentation turns your system from a personal toolkit into a
+                                    <strong>team-wide standard</strong>. Every component needs usage guidelines,
+                                    do's and don'ts, code examples, and accessibility notes.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <h4><i class="fas fa-book"></i> What to Document</h4>
+                                <ul>
+                                    <li><strong>Usage:</strong> When and why to use this component</li>
+                                    <li><strong>Anatomy:</strong> Labeled diagram of each part</li>
+                                    <li><strong>Variants:</strong> All visual options with examples</li>
+                                    <li><strong>Do's & Don'ts:</strong> Real examples of correct vs incorrect usage</li>
+                                    <li><strong>Code Snippet:</strong> Copy-paste implementation</li>
+                                </ul>
+                            </div>
+                            <div class="comparison-item">
+                                <h4><i class="fas fa-tools"></i> Documentation Tools</h4>
+                                <ul>
+                                    <li><strong>Storybook:</strong> Industry standard for component docs</li>
+                                    <li><strong>Zeroheight:</strong> Connects directly to Figma</li>
+                                    <li><strong>Notion / GitBook:</strong> Lightweight, fast to set up</li>
+                                    <li><strong>Supernova:</strong> Auto-generates docs from design files</li>
+                                    <li><strong>Custom site:</strong> Full control, best for large orgs</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="content-alert-box purple">
+                            <div class="alert-icon"><i class="fas fa-heart"></i></div>
+                            <div class="alert-content">
+                                <p><strong>Real Talk:</strong> I've seen beautifully designed component libraries
+                                    die because nobody documented how to use them. Write the docs as you build —
+                                    not after. If a component isn't documented, it doesn't exist.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. Step 6: Design-to-Code Workflow -->
+                    <div class="blog-section reveal-up">
+                        <div class="section-heading-premium text-start mb-4">
+                            <span class="heading-eyebrow">Step 06</span>
+                            <h2 class="heading-title-large">Bridge Design & Code</h2>
+                        </div>
+
+                        <p class="heading-subtitle mb-4">
+                            A design system only works if <strong>design and code stay in sync</strong>. The Figma
+                            component and the React/HTML component must be mirrors of each other. Here's how to
+                            maintain that bridge without losing your mind.
+                        </p>
+
+                        <div class="pro-list-wrapper">
+                            <ul class="pro-list">
+                                <li>
+                                    <div class="pro-list-icon-wrapper"><i class="fas fa-sync-alt"></i></div>
+                                    <div>
+                                        <div class="pro-list-title">Token Export Pipeline</div>
+                                        <div class="pro-list-desc">Use tools like <strong>Tokens Studio for
+                                                Figma</strong>
+                                            to export design tokens as JSON. Then transform them into CSS custom
+                                            properties,
+                                            SCSS variables, or JavaScript constants using Style Dictionary. Automate
+                                            this
+                                            with a CI/CD pipeline so token changes propagate automatically.</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pro-list-icon-wrapper"><i class="fas fa-layer-group"></i></div>
+                                    <div>
+                                        <div class="pro-list-title">Naming Parity</div>
+                                        <div class="pro-list-desc">Use identical names in Figma and code. If your Figma
+                                            component is called "Button/Primary/Large," your code should export
+                                            <code>&lt;Button variant="primary" size="large" /&gt;</code>. Naming
+                                            mismatches are the #1 source of design-dev friction.
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pro-list-icon-wrapper"><i class="fas fa-vial"></i></div>
+                                    <div>
+                                        <div class="pro-list-title">Visual Regression Testing</div>
+                                        <div class="pro-list-desc">Use tools like Chromatic or Percy to automatically
+                                            screenshot every component state after each code change. If a pixel shifts
+                                            unexpectedly, you'll catch it before it reaches production. This is your
+                                            safety net against design drift.</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="content-alert-box blue">
+                            <div class="alert-icon"><i class="fas fa-lightbulb"></i></div>
+                            <div class="alert-content">
+                                <p><strong>Key Insight:</strong> The best design systems treat components as
+                                    <strong>products</strong>, not libraries. They have versioning (v1.2.0), changelogs,
+                                    deprecation notices, and migration guides — just like any software dependency.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 8. Step 7: Governance & Scaling -->
+                    <div class="blog-section reveal-up">
+                        <div class="section-heading-premium text-start mb-5">
+                            <span class="heading-eyebrow">Step 07</span>
+                            <h2 class="heading-title-large">Governance & Scaling</h2>
+                            <div class="heading-footer">
+                                <p class="heading-subtitle">
+                                    Building the system is the easy part. <strong>Maintaining it</strong> is the real
+                                    challenge. Without governance, design systems decay into outdated style guides
+                                    that everyone ignores. Here's how to keep your system alive and evolving.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="premium-table-wrapper table-responsive">
+                            <table class="premium-table">
+                                <thead>
+                                    <tr>
+                                        <th width="30%">Governance Area</th>
+                                        <th>What It Means</th>
+                                        <th>How to Implement</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Contribution Model</strong></td>
+                                        <td>Who can add/modify components?</td>
+                                        <td>Federated model — teams propose, DS team reviews</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Versioning</strong></td>
+                                        <td>How do you track changes?</td>
+                                        <td>Semantic versioning (major.minor.patch)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Deprecation</strong></td>
+                                        <td>How do you retire old patterns?</td>
+                                        <td>6-month notice period with migration guides</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Adoption Metrics</strong></td>
+                                        <td>Is the system actually being used?</td>
+                                        <td>Track component usage via analytics or lint rules</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Office Hours</strong></td>
+                                        <td>How do teams get help?</td>
+                                        <td>Weekly DS office hours + Slack channel</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 9. Common Mistakes -->
+                    <div class="blog-section reveal-up">
+                        <div class="section-heading-premium text-start mb-5">
+                            <span class="heading-eyebrow">Pitfalls</span>
+                            <h2 class="heading-title-large">Common Mistakes to Avoid</h2>
+                            <div class="heading-footer">
+                                <p class="heading-subtitle">
+                                    I've made most of these mistakes myself. Learning from them will save you weeks
+                                    of rework and team frustration.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="pro-list-wrapper">
+                            <ul class="pro-list">
+                                <li>
+                                    <div class="pro-list-icon-wrapper"><i class="fas fa-exclamation-triangle"></i></div>
+                                    <div>
+                                        <div class="pro-list-title">Building Too Much, Too Fast</div>
+                                        <div class="pro-list-desc">Don't try to design 200 components before shipping
+                                            anything. Start with the top 10 most-used components, get them adopted,
+                                            then iterate. A small, well-adopted system beats a large, unused one
+                                            every time.</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pro-list-icon-wrapper"><i class="fas fa-exclamation-triangle"></i></div>
+                                    <div>
+                                        <div class="pro-list-title">Designing in Isolation</div>
+                                        <div class="pro-list-desc">A design system built without developer input is
+                                            doomed. Involve engineers from day one. They'll tell you what's feasible,
+                                            what's expensive, and what naming conventions match the codebase. Design
+                                            systems are a team sport.</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pro-list-icon-wrapper"><i class="fas fa-exclamation-triangle"></i></div>
+                                    <div>
+                                        <div class="pro-list-title">No Escape Hatches</div>
+                                        <div class="pro-list-desc">Rigid systems create resentment. Provide
+                                            well-documented ways to override, extend, or compose beyond the system
+                                            when edge cases arise. The goal is consistency, not uniformity — there's
+                                            a difference.</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pro-list-icon-wrapper"><i class="fas fa-exclamation-triangle"></i></div>
+                                    <div>
+                                        <div class="pro-list-title">Ignoring Dark Mode & Theming</div>
+                                        <div class="pro-list-desc">If you hard-code hex colors instead of using
+                                            semantic tokens, adding dark mode later becomes a nightmare rewrite.
+                                            Build the token architecture for theming from the start, even if you
+                                            only ship one theme initially.</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 10. My Take Section -->
+                    <div class="my-take-section reveal-up">
+                        <div class="my-take-header">
+                            <div class="my-take-icon"><i class="fas fa-bolt"></i></div>
+                            <h3 class="my-take-title">My Take: The Real Payoff</h3>
+                        </div>
+                        <div class="my-take-content">
+                            <p>I built the design system behind this very portfolio site. Every color
+                                (<code>--neon</code>, <code>--surface-glass</code>), every spacing value, every
+                                component (cards, buttons, navigation) follows a documented system. And here's
+                                what I learned:</p>
+                            <ul>
+                                <li><strong>Speed compounds:</strong> The more components I added, the faster new
+                                    pages came together. My blog template now takes 30 minutes instead of 3 hours.</li>
+                                <li><strong>Consistency builds trust:</strong> Visitors subconsciously notice when
+                                    every button behaves the same, every shadow feels familiar, every animation
+                                    follows the same easing curve. It feels "professional" even if they can't
+                                    articulate why.</li>
+                                <li><strong>It's never "done":</strong> A design system is a living product. I'm
+                                    still tweaking token values, adding component variants, and improving
+                                    documentation. And that's the point — it grows with your product.</li>
+                            </ul>
+                            <p style="margin-top: 15px;">If you're a UI/UX designer who hasn't built a design
+                                system yet, start small. Pick your top 5 components, define your tokens, document
+                                them, and iterate. The compound effect of a well-maintained system will transform
+                                how you design.</p>
+                        </div>
+                    </div>
+
+                    <!-- Footer Tags -->
+                    <div class="blog-footer reveal-up">
+                        <div class="tags">
+                            <span class="tag">Design System</span>
+                            <span class="tag">UI/UX</span>
+                            <span class="tag">Design Tokens</span>
+                            <span class="tag">Component Library</span>
+                            <span class="tag">Figma</span>
+                            <span class="tag">2026</span>
+                        </div>
+                    </div>
+
+                    <!-- Comment Section -->
+                    <!-- ✅ Redesigned Contact Form Card -->
+                    <div class="contact-form-container">
+                        <div class="contact-card-glass">
+                            <form id="contactForm">
+                                <div class="form-group-custom">
+                                    <input type="text" id="name" class="form-input-cyber form-control"
+                                        placeholder="Full Name" required>
+                                </div>
+
+                                <div class="form-group-custom">
+                                    <input type="email" id="email" class="form-input-cyber form-control"
+                                        placeholder="Email Address" required>
+                                </div>
+
+                                <div class="form-group-custom">
+                                    <input type="text" id="subject" class="form-input-cyber form-control"
+                                        placeholder="Subject" required>
+                                </div>
+
+                                <div class="form-group-custom">
+                                    <textarea id="message" class="form-input-cyber form-control"
+                                        placeholder="Tell me about your project..." rows="5" required></textarea>
+                                </div>
+
+                                <button type="submit" id="submitBtn" class="btn btn-cyber w-100 py-2">
+                                    <span id="btnText">Initiate Project</span>
+                                    <span id="loader" class="spinner-border spinner-border-sm ms-2"
+                                        style="display:none;"></span>
+                                </button>
+                            </form>
+
+                            <div id="formAlert" class="alert mt-3 d-none alert-custom" role="alert"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- -->
+    <div id="blogs-co-placeholder"></div>
+    <!-- -->
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+
+    <!-- ✅ EmailJS Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Portfolio Main JS -->
+    <script src="/js/common-loader.js"></script>
+  <script src="/js/animations.js"></script>
+  <script src="/js/blog.js"></script>
+  <script src="/js/seo.js"></script>
+    <script src="/js/form.js"></script>
+
+    <!-- Vercel Speed Insights -->
+    <script>
+        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+  
+</body>
+
+</html>
