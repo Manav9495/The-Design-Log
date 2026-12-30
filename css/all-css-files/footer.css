@@ -1,6 +1,6 @@
 /* MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. */
 /* ==========================================================================
-   SHARED FULL-BLEED BACKGROUND REVEAL FOOTER (index.html + blog/*.html)
+   SHARED FULL-BLEED BACKGROUND REVEAL FOOTER (index and blog pages)
    Sticky curtain reveal · 4-column nav · red stippled grid · oversized wordmark
    ========================================================================== */
 
@@ -16,10 +16,13 @@ main#top {
 }
 
 #heroStage.blog-post-hero,
+.section#articleContent,
 #articleContent,
-#blogs-co-placeholder {
+#blogs-co-placeholder,
+.more-blogs-section {
   position: relative;
   z-index: 2;
+  margin: 0;
   background-color: #050505;
 }
 

@@ -9,6 +9,34 @@
  * Dynamically loads shared components into placeholders
  */
 
+const TDL_ICONS = {
+    mp: '<svg viewBox="0 9 129 84" width="26" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M127.957 38.152c0 8.469-2.738 15.379-8.191 20.524-5.348 5.039-12.617 7.601-21.524 7.601H79.59v25.309H61.008V59.16L79.59 35.285v12.922h18.117c4.145 0 7.192-.894 9.031-2.609 1.793-1.715 2.664-4.121 2.664-7.446 0-3.25-.871-5.656-2.664-7.347-1.84-1.739-4.859-2.633-9.031-2.633H85.117l14.098-18.145c8.472.18 15.383 2.739 20.551 7.602 5.453 5.14 8.191 12.05 8.191 20.523ZM61.008 42.887 86.602 10.027H62.367l-1.359 1.817-21.035 28.355L17.223 10.051H0v81.535h18.605V42.707l21.469 27.152 20.934-26.972Z" /></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.3 18H5.6V9.8h2.7V18ZM7 8.7a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM18.4 18h-2.7v-4c0-1-.4-1.7-1.3-1.7-.7 0-1.1.5-1.3 1v4.7h-2.7V9.8H13v1.1c.4-.6 1-1.3 2.4-1.3 1.7 0 3 1.1 3 3.6V18Z" /></svg>',
+    github: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.5c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg>',
+    mail: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z" /></svg>',
+    globe: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm7.9 9h-3a15 15 0 0 0-1.2-5A8 8 0 0 1 19.9 11ZM12 4c.9 1.3 1.6 3.5 1.9 7h-3.8c.3-3.5 1-5.7 1.9-7ZM4.1 11A8 8 0 0 1 8.3 6a15 15 0 0 0-1.2 5h-3Zm0 2h3a15 15 0 0 0 1.2 5A8 8 0 0 1 4.1 13Zm7.9 7c-.9-1.3-1.6-3.5-1.9-7h3.8c-.3 3.5-1 5.7-1.9 7Zm3.7-2a15 15 0 0 0 1.2-5h3a8 8 0 0 1-4.2 5Z" /></svg>',
+    search: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>',
+    menu: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>',
+    'arrow-up-right': '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>',
+    'arrow-right': '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 5 7 7-7 7"></path></svg>',
+};
+
+function hydrateIcons(root) {
+    if (!root) return;
+    root.querySelectorAll('[data-tdl-icon]').forEach((el) => {
+        const markup = TDL_ICONS[el.dataset.tdlIcon];
+        if (!markup) return;
+        const tpl = document.createElement('template');
+        tpl.innerHTML = markup;
+        const node = tpl.content.firstElementChild;
+        if (!node) return;
+        if (el.dataset.tdlIconClass) node.setAttribute('class', el.dataset.tdlIconClass);
+        if (el.dataset.tdlIconWidth) node.setAttribute('width', el.dataset.tdlIconWidth);
+        if (el.dataset.tdlIconHeight) node.setAttribute('height', el.dataset.tdlIconHeight);
+        el.replaceWith(node);
+    });
+}
+
 /* Preloader handled by js/preloader.js (shared across index.html + blog/*.html) */
 // Initialize Enhanced Road Infographic Journey
 function initExperience() {
@@ -749,10 +777,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const placeholder = document.getElementById(id);
         if (!placeholder) return;
         try {
-            const res = await fetch(path);
+            const res = await fetch(path, { cache: 'no-store' });
             if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
             const data = await res.text();
             placeholder.innerHTML = data;
+            hydrateIcons(placeholder);
             if (callback) callback();
             setTimeout(() => {
                 if (window.initRevealAnimations) window.initRevealAnimations();
@@ -772,9 +801,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const navPlaceholder = document.getElementById("navbar-placeholder");
         if (!navPlaceholder) return;
         try {
-            const res = await fetch("../common-html-files/nav.html");
+            const res = await fetch("../common-html-files/nav.html", { cache: 'no-store' });
             const data = await res.text();
             navPlaceholder.innerHTML = data;
+            hydrateIcons(navPlaceholder);
 
             // Shared index.html header behavior (scrolled frosted pill + mobile drawer)
             const header = document.getElementById('siteHeader');
@@ -1059,13 +1089,33 @@ window.initMoreBlogs = function () {
     }).join('');
 };
 
-// Load Footer (matches index.html rounded dark footer + honest newsletter notice)
-fetch("../common-html-files/footer.html")
+// Load Footer (shared full-bleed editorial footer)
+fetch("../common-html-files/footer.html", { cache: "no-store" })
     .then(res => res.text())
     .then(data => {
         const placeholder = document.getElementById("footer-placeholder");
         if (!placeholder) return;
-        placeholder.innerHTML = data;
+        const doc = new DOMParser().parseFromString(data, "text/html");
+        const footerEl = doc.querySelector("footer.site-footer");
+        if (footerEl) {
+            placeholder.replaceChildren(document.importNode(footerEl, true));
+        } else {
+            placeholder.innerHTML = data;
+        }
+        hydrateIcons(placeholder);
+
+        placeholder.querySelectorAll("a[data-mail-user][data-mail-domain]").forEach((link) => {
+            link.setAttribute("href", `mailto:${link.dataset.mailUser}@${link.dataset.mailDomain}`);
+        });
+
+        if (!placeholder.querySelector(".footer-links-grid") || !placeholder.querySelector(".footer-wordmark-wrap")) {
+            console.error("Footer partial arrived incomplete:", data.length, "bytes,", {
+                socials: placeholder.querySelectorAll(".footer-socials a").length,
+                hasLinks: Boolean(placeholder.querySelector(".footer-links-grid")),
+                hasMeta: Boolean(placeholder.querySelector(".footer-meta-row")),
+                hasWordmark: Boolean(placeholder.querySelector(".footer-wordmark-wrap"))
+            }, "tail:", data.slice(-180));
+        }
 
         const yearElement = document.getElementById("year");
         if (yearElement) {

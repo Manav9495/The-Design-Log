@@ -518,11 +518,14 @@ body {
     background: var(--accent-color);
 }
 
-/* Article reading shell */
+/* Article reading shell — opaque curtain above sticky footer */
 .section#articleContent,
 #articleContent {
+    position: relative;
+    z-index: 2;
+    margin: 0;
     padding: 0;
-    background: transparent;
+    background-color: var(--primary-bg, #050505);
     overflow: visible;
     scroll-margin-top: 96px;
 }
@@ -1110,9 +1113,11 @@ body {
 
 /* ── More from The Design Log (matches index.html 3-column article grid) ── */
 .more-blogs-section {
+    position: relative;
+    z-index: 2;
     inline-size: 100%;
     padding: clamp(48px, 6vw, 72px) clamp(16px, 2.4vw, 32px) clamp(56px, 7vw, 80px);
-    background: transparent;
+    background-color: var(--primary-bg, #050505);
     scroll-margin-top: 96px;
 }
 
@@ -1377,4 +1382,105 @@ body {
     .drop-cap::first-letter {
         font-size: 2.8rem;
     }
+}
+
+/* Sticky table header for column context */
+.premium-table th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--cs-surface-2);
+}
+
+/* Back to Top Button */
+.back-to-top {
+  position: fixed;
+  inset-block-end: 24px;
+  inset-inline-end: 24px;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--cs-border);
+  background: rgba(12, 12, 15, 0.8);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s var(--ease-spring), visibility 0.3s var(--ease-spring),
+    transform 0.3s var(--ease-spring);
+  transform: translateY(20px);
+}
+
+.back-to-top.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  border-color: var(--accent-color);
+  background: rgba(255, 87, 87, 0.2);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transition: opacity 0.1s, visibility 0.1s;
+  }
+}
+
+/* Print-friendly styles for blog articles */
+@media print {
+  .blog-footer,
+  .contact-form-container,
+  .pro-list,
+  .blog-footer {
+    display: none;
+  }
+
+  .premium-table {
+    page-break-inside: avoid;
+    border: 1px solid #dee2e6 !important;
+    box-shadow: none !important;
+  }
+
+  .premium-table thead th {
+    background: #f8f9fa !important;
+    color: #212529 !important;
+  }
+
+  .premium-table td {
+    border: 1px solid #dee2e6 !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #212529 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  a[href]:after {
+    content: none !important;
+  }
+
+  .back-to-top {
+    display: none !important;
+  }
+
+  .mobile-swipe-hint {
+    display: none !important;
+  }
 }

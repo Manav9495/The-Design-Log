@@ -65,3 +65,35 @@ form.addEventListener('submit', function (event) {
             }, 3000);
         });
 });
+
+/* Share Button Logic for Blog Posts */
+document.addEventListener('DOMContentLoaded', function () {
+  const shareBtn = document.querySelector('.share-post-btn');
+  if (!shareBtn) return;
+
+  shareBtn.addEventListener('click', async () => {
+    const url = window.location.href;
+    const title = document.title;
+
+    try {
+      await navigator.clipboard.writeText(url);
+      // Transient feedback
+      shareBtn.textContent = 'Copied!';
+      shareBtn.style.color = 'var(--accent-color)';
+      setTimeout(() => {
+        shareBtn.textContent = 'Share';
+        shareBtn.style.color = '';
+      }, 2000);
+    } catch (err) {
+      // Fallback for older browsers
+      const fallbackUrl = prompt('Copy URL:', url);
+      if (fallbackUrl) {
+        try {
+          navigator.clipboard && navigator.clipboard.writeText(fallbackUrl);
+        } catch (e) {
+          // Ignored
+        }
+      }
+    }
+  });
+});

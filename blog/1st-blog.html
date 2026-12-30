@@ -104,6 +104,16 @@
         </div>
     </section>
 
+    <!-- Share Button -->
+    <div class="share-post-wrapper" style="margin: 24px 0; padding: 16px; background: rgba(12, 12, 15, 0.5); border-radius: var(--radius-lg); backdrop-filter: blur(10px);">
+      <button class="share-post-btn" style="background: none; border: 1px solid var(--cs-border); color: var(--text-primary); padding: 8px 16px; border-radius: var(--radius-sm); font-size: 0.875rem; cursor: pointer; font-family: inherit;">
+        Share
+      </button>
+      <span style="margin-left: 12px; color: var(--cs-muted); font-size: 0.875rem;">
+        Link copied
+      </span>
+    </div>
+
     <!-- Blog Content -->
     <section class="section" id="articleContent">
         <div class="blog-content">
@@ -545,6 +555,14 @@
     <!-- -->
 
     <!-- Footer -->
+    <!-- Back to Top Button (initialized by design-log.js) -->
+    <button class="back-to-top" aria-label="Back to top">↑</button>
+
+    <!-- More from The Design Log -->
+    <div id="moreBlogsGrid"></div>
+
+    <script>window.initMoreBlogs()</script>
+
     <div id="footer-placeholder"></div>
 
     <!-- ✅ EmailJS Script -->
