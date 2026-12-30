@@ -19,9 +19,10 @@
   const SITE = {
     name: "The Design Log",
     url: "https://manavportfolio.in",
+    blogUrl: "https://manavportfolio.in/blogs",
     author: "Manav Tyagi",
-    logo: "https://manavportfolio.in/Images/logo/favicon-manav.png",
-    defaultImage: "https://manavportfolio.in/Images/editorial/hero-flagship.jpg",
+    logo: "https://manavportfolio.in/blogs/Images/logo/favicon-manav.png",
+    defaultImage: "https://manavportfolio.in/blogs/Images/editorial/hero-flagship.jpg",
     description:
       "The Design Log — UI/UX design patterns, design systems, AI workflows, and front-end craft by Manav Tyagi, UI/UX Designer.",
     jobTitle: "UI/UX Designer",
@@ -71,9 +72,8 @@
   /** Returns the full canonical URL for the current page */
   function getCanonical() {
     const path = window.location.pathname;
-    // Normalize trailing slashes and default index
-    const clean = path.replace(/\/index\.html$/, "/").replace(/\/$/, "") || "/";
-    return SITE.url + clean;
+    const clean = path.replace(/^\/blogs(?=\/|$)/, "").replace(/\/index\.html$/, "/").replace(/\/$/, "");
+    return clean ? SITE.blogUrl + clean : SITE.blogUrl + "/";
   }
 
   /** Detects the current page type based on URL pathname */
@@ -237,7 +237,7 @@
     } else if (pageType === "about") {
       crumbs.push({ name: "About", url: SITE.url + "/about.html" });
     } else if (pageType === "blog") {
-      crumbs.push({ name: "Journal", url: SITE.url + "/index.html#journal" });
+      crumbs.push({ name: "Journal", url: SITE.blogUrl + "/#journal" });
     } else if (pageType === "certifications") {
       crumbs.push({ name: "Certifications", url: SITE.url + "/main-certifications.html" });
     } else if (pageType === "speciality") {
@@ -335,8 +335,9 @@
       injectSchema({
         "@context": "https://schema.org",
         "@type": "Blog",
-        "@id": SITE.url + "/#blog",
-        url: SITE.url + "/",
+        "@id": SITE.blogUrl + "/#blog",
+        url: SITE.blogUrl + "/",
+        isPartOf: { "@id": SITE.url + "/#website" },
         name: SITE.name,
         description: SITE.description,
         author: { "@id": SITE.url + "/#person" },

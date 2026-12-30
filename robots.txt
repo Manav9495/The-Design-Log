@@ -14,4 +14,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://manavportfolio.in/sitemap.xml
+Sitemap: https://manavportfolio.in/blogs/sitemap.xml

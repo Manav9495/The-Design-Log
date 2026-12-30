@@ -1,7 +1,7 @@
 <!-- MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. -->
 # The Design Log
 
-Editorial UI/UX design and technology journal by **Manav Tyagi**, powered by [manavportfolio.in](https://manavportfolio.in).
+Editorial UI/UX design and technology journal by **Manav Tyagi** — live at [manavportfolio.in/blogs/](https://manavportfolio.in/blogs/), powered by [manavportfolio.in](https://manavportfolio.in).
 
 ## Structure
 
