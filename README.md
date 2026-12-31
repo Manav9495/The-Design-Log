@@ -16,6 +16,15 @@ Editorial UI/UX design and technology journal by **Manav Tyagi** — live at [ma
 - `sitemap.xml` & `robots.txt` — Search and AI crawler discovery files.
 - `skills/` & `skills-lock.json` — Development-only 122-skill registry synced from [MP-Design-Rull-Book](https://github.com/Manav9495/MP-Design-Rull-Book) (`95bde24`), excluded from deployment.
 
+## Project structure
+
+This design blog is one of four linked projects under the `manavportfolio.in` domain:
+
+- **The Design Log/** — the design blog, live at `https://manavportfolio.in/blogs/`. Its `sitemap.xml` and `robots.txt` reference `https://manavportfolio.in/blogs/`, and the nav/footer link back to the portfolio. It is also linked from the portfolio's navigation (button `/blogs/`).
+- **My CV/** — the portfolio website itself at `https://manavportfolio.in/`. Source lives in the `My CV` repository; case studies, design systems, and the shared UI engine are managed there. The portfolio links out to the blog from `index.html`, `contact.html`, `projects.html`, and the shared nav in `js/common-ui.js` (`/blogs/` button).
+- **manav-digital-cv/** — the digital CV, live at `https://manavportfolio.in/cv/`. Its `index.html` declares `https://manavportfolio.in/cv/` as the canonical/OG URL and links back to the portfolio root. It is also linked from the portfolio's `index.html`, `contact.html`, `projects.html`, and the shared nav in `js/common-ui.js` (button `/cv/`).
+- **manavportfolio-digital-pdf/** — the digital PDF, live at `https://manavportfolio.in/digital-pdf/`. Its `index.html` declares `https://manavportfolio.in/digital-pdf/` as the canonical URL and links back to the portfolio root. It is also linked from the portfolio's `index.html`, `contact.html`, `projects.html`, and the shared nav in `js/common-ui.js` (button `/digital-pdf/`). The PDF download works the same way as `manav-digital-cv`: a `download` attribute on the `<a>` tag triggers a browser save of the A4 PDF.
+
 ## Local Preview
 
 ```bash
