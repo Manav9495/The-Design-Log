@@ -701,7 +701,20 @@
       try {
         const res = await fetch('./common-html-files/nav.html', { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        navMount.innerHTML = await res.text();
+        const raw = await res.text();
+        const doc = new DOMParser().parseFromString(raw, 'text/html');
+        const headerEl = doc.querySelector('header.site-header');
+        if (headerEl) {
+          qsa('img[src^="../Images/"]', headerEl).forEach((img) => {
+            img.setAttribute('src', img.getAttribute('src').replace('../Images/', './Images/'));
+          });
+          navMount.replaceChildren(document.importNode(headerEl, true));
+        } else {
+          navMount.innerHTML = raw;
+          qsa('img[src^="../Images/"]', navMount).forEach((img) => {
+            img.setAttribute('src', img.getAttribute('src').replace('../Images/', './Images/'));
+          });
+        }
         hydrateIcons(navMount);
 
         qsa('a[href]', navMount).forEach((link) => {

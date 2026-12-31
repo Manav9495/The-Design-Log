@@ -344,6 +344,28 @@ p {
   opacity: 0.88;
 }
 
+.brand-logo-wrap {
+  position: relative;
+  display: block;
+  inline-size: clamp(176px, 16vw, 224px);
+  aspect-ratio: 2012 / 268;
+  overflow: clip;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  position: absolute;
+  inset-inline-start: -4.5726%;
+  inset-block-start: -85.0746%;
+  inline-size: 107.9523%;
+  block-size: auto;
+  max-inline-size: none;
+  max-block-size: none;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
 .brand-mark {
   color: var(--accent-color);
   flex-shrink: 0;
@@ -1462,6 +1484,10 @@ p {
 
   .mobile-menu-toggle {
     display: grid;
+  }
+
+  .site-header .brand {
+    min-block-size: 44px;
   }
 
   .hero-stage,

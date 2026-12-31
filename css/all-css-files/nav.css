@@ -131,6 +131,28 @@ body::before {
   opacity: 0.88;
 }
 
+.site-header .brand-logo-wrap {
+  position: relative;
+  display: block;
+  inline-size: clamp(176px, 16vw, 224px);
+  aspect-ratio: 2012 / 268;
+  overflow: clip;
+  flex-shrink: 0;
+}
+
+.site-header .brand-logo {
+  position: absolute;
+  inset-inline-start: -4.5726%;
+  inset-block-start: -85.0746%;
+  inline-size: 107.9523%;
+  block-size: auto;
+  max-inline-size: none;
+  max-block-size: none;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
 .site-header .brand-mark {
   color: var(--tdl-accent);
   flex-shrink: 0;
@@ -328,6 +350,10 @@ body::before {
 
   .site-header .mobile-menu-toggle {
     display: grid;
+  }
+
+  .site-header .brand {
+    min-block-size: 44px;
   }
 }
 
